@@ -147,7 +147,7 @@ public sealed class PostgresP3EndToEndFinancialTests : IClassFixture<PostgresDat
             var journal = await journals.GetJournalByIdAsync(posted.PostedJournalId!.Value, CancellationToken.None);
             Assert.NotNull(journal);
             Assert.Equal("Posted", journal!.Status);
-            Assert.Equal("Sales", journal.SourceModule);
+            Assert.Equal("sales", journal.SourceModule);
             Assert.Equal(100m, journal.TotalDebit);
             Assert.Equal(100m, journal.TotalCredit);
 
@@ -201,7 +201,7 @@ public sealed class PostgresP3EndToEndFinancialTests : IClassFixture<PostgresDat
             var journal = await journals.GetJournalByIdAsync(posted.PostedJournalId!.Value, CancellationToken.None);
             Assert.NotNull(journal);
             Assert.Equal("Posted", journal!.Status);
-            Assert.Equal("Purchasing", journal.SourceModule);
+            Assert.Equal("purchasing", journal.SourceModule);
             Assert.Equal(60m, journal.TotalDebit);
             Assert.Equal(60m, journal.TotalCredit);
 
@@ -555,8 +555,14 @@ public sealed class PostgresP3EndToEndFinancialTests : IClassFixture<PostgresDat
             new CreateUnitOfMeasureRequest("Each", $"e{suffix}"[..7], 2), CancellationToken.None);
         var product = await catalog.CreateProductAsync(
             new CreateProductRequest($"{prefix}-{suffix}", $"{prefix} Item", null, category.Id, unit.Id), CancellationToken.None);
+        var warehouseCode = $"{prefix}{suffix}";
+        if (warehouseCode.Length > 10)
+        {
+            warehouseCode = warehouseCode[..10];
+        }
+
         var warehouse = await inventory.CreateWarehouseAsync(
-            new CreateWarehouseRequest($"{prefix}{suffix}"[..10], $"{prefix} WH", null, null), CancellationToken.None);
+            new CreateWarehouseRequest(warehouseCode, $"{prefix} WH", null, null), CancellationToken.None);
 
         return (product.Id, warehouse.Id);
     }

@@ -171,12 +171,14 @@ internal sealed class CustomerPaymentService
 
         if (payment.Status == CustomerPaymentStatus.Draft)
         {
+            var existingAllocationIds = payment.Allocations.Select(a => a.Id).ToHashSet();
             var invoices = requestedAllocations.Count > 0
                 ? await LoadAndValidateAllocationInvoicesAsync(payment.CustomerId, payment.CurrencyCode, requestedAllocations, track: false, ct)
                 : new Dictionary<Guid, SalesInvoice>();
 
             var inputs = BuildAllocationInputs(requestedAllocations, invoices);
             payment.SetDraftAllocations(inputs);
+            MarkNewAllocationsAdded(payment, existingAllocationIds);
 
             await SaveWithConcurrencyGuardAsync(ct);
             return payment.ToDetailDto();
@@ -191,10 +193,12 @@ internal sealed class CustomerPaymentService
 
             await using var tx = await _transactionCoordinator.BeginTransactionAsync(ct);
 
+            var existingAllocationIds = payment.Allocations.Select(a => a.Id).ToHashSet();
             var invoices = await LoadAndValidateAllocationInvoicesAsync(payment.CustomerId, payment.CurrencyCode, requestedAllocations, track: true, ct);
             var inputs = BuildAllocationInputs(requestedAllocations, invoices);
 
             payment.AddPostedAllocations(inputs);
+            MarkNewAllocationsAdded(payment, existingAllocationIds);
 
             foreach (var input in inputs)
             {
@@ -498,6 +502,17 @@ internal sealed class CustomerPaymentService
                 invoices[a.SalesInvoiceId].InvoiceNumber,
                 a.AllocatedAmount))
             .ToList();
+    }
+
+    private void MarkNewAllocationsAdded(CustomerPayment payment, HashSet<Guid> existingAllocationIds)
+    {
+        foreach (var allocation in payment.Allocations)
+        {
+            if (!existingAllocationIds.Contains(allocation.Id))
+            {
+                _db.Entry(allocation).State = EntityState.Added;
+            }
+        }
     }
 
     private async Task SaveWithConcurrencyGuardAsync(CancellationToken ct)

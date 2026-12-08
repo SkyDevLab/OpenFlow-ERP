@@ -46,7 +46,7 @@ public sealed class BootstrapTests : IClassFixture<PostgresDatabaseFixture>, IAs
                 ["Identity:BootstrapAdmin:Enabled"] = "true",
                 ["Identity:BootstrapAdmin:Email"] = "admin@openflow.test",
                 ["Identity:BootstrapAdmin:DisplayName"] = "Test System Admin",
-                ["Identity:BootstrapAdmin:Password"] = "TestAdmin#2026!"
+                ["Identity:BootstrapAdmin:Password"] = "OpenFlow#2026!"
             })
             .Build();
 

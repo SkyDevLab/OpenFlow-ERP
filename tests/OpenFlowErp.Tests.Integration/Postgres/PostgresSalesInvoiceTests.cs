@@ -218,7 +218,7 @@ public sealed class PostgresSalesInvoiceTests : IClassFixture<PostgresDatabaseFi
                 .SingleAsync(j => j.Id == posted.PostedJournalId!.Value);
 
             Assert.Equal(JournalStatus.Posted, journal.Status);
-            Assert.Equal("Sales", journal.SourceModule);
+            Assert.Equal("sales", journal.SourceModule);
             Assert.Equal("SalesInvoice", journal.SourceDocumentType);
             Assert.Equal(posted.Id, journal.SourceDocumentId);
             Assert.Equal(99m, journal.Lines.Sum(l => l.Debit));

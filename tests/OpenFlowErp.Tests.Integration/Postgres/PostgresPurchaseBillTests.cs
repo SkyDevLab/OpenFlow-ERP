@@ -78,7 +78,7 @@ public sealed class PostgresPurchaseBillTests : IClassFixture<PostgresDatabaseFi
         if (apControl is null)
         {
             var createdAp = await accounts.CreateAccountAsync(
-                new CreateAccountRequest($"21{Unique()}", "Accounts Payable", null, "Liability", null, false, "AccountsPayable"),
+                new CreateAccountRequest($"21{Unique()}", "Accounts Payable", null, "Liability", null, true, "AccountsPayable"),
                 default);
             _apAccountCode = createdAp.Code;
         }
@@ -88,12 +88,12 @@ public sealed class PostgresPurchaseBillTests : IClassFixture<PostgresDatabaseFi
         }
 
         var expense = await accounts.CreateAccountAsync(
-            new CreateAccountRequest($"51{Unique()}", "Purchases Expense", null, "Expense", null, true, null),
+            new CreateAccountRequest($"51{Unique()}", "Purchases Expense", null, "Expense", null, false, null),
             default);
         _expenseAccountCode = expense.Code;
 
         var tax = await accounts.CreateAccountAsync(
-            new CreateAccountRequest($"12{Unique()}", "Input VAT", null, "Asset", null, true, null),
+            new CreateAccountRequest($"12{Unique()}", "Input VAT", null, "Asset", null, false, null),
             default);
         _taxAccountCode = tax.Code;
     }
