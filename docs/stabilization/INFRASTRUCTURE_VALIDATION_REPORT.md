@@ -1,9 +1,11 @@
 # Infrastructure Setup & Production Validation Report
 
-**Date:** 2026-12-08  
-**Final Verdict:** **CONDITIONAL PASS**
+**Date:** 2026-12-09  
+**Final Verdict:** **CI PASSED (PostgreSQL 17 & Full Suite) / LOCAL DOCKER & BACKUP-RESTORE NOT RUN**
 
-Application builds, formatting, architecture rules, unit tests, offline EF Core migration script/bundle generation across all 10 contexts, non-Postgres integration tests, and frontend Vite/Vitest suites all passed locally. Live infrastructure-dependent validations (GitHub Actions CI run, Docker Compose startup, live PostgreSQL 17 execution of `eng/ci/migrations.sh validate` and `[PostgresFact]` tests, end-to-end PostgreSQL workflows, and `pg_dump`/`pg_restore`) remain **blocked and unverified** in this local environment because Docker Engine, PostgreSQL 17, and a Git repository/remote are unavailable here.
+All GitHub Actions CI checks — including `.NET 10` formatting, Release build, **162/162** unit tests, **77/77** architecture tests, **220/220** integration tests (with `OPENERP_REQUIRE_POSTGRES_TESTS=true` against live **PostgreSQL 17** and **0 skipped**), `eng/ci/migrations.sh generate` + `eng/ci/migrations.sh validate` against clean PostgreSQL 17 databases, and frontend Vite build + **8/8** Vitest test files — **PASSED** in CI run [`48133127995`](https://github.com/SkyDevLab/OpenFlow-ERP/actions/runs/48133127995).
+
+Docker Compose clean startup and `pg_dump`/`pg_restore` backup/restore (`eng/backup/backup-postgres.sh`, `eng/backup/restore-postgres.sh`) remain **unverified locally** because Docker Engine (`docker`) and PostgreSQL 17 client tools (`psql`, `pg_dump`, `pg_restore`) are not installed on this Windows host.
 
 ---
 
@@ -30,23 +32,23 @@ Application builds, formatting, architecture rules, unit tests, offline EF Core 
 
 ## 2. Git Repository and Branch Information
 
-- `C:\Users\suraj\source\repos\OpenFlow ERP` is **not** a Git repository (`git status -sb` / `git remote -v` returned `fatal: not a git repository (or any of the parent directories): .git`).
-- No other OpenFlow ERP clone exists under `C:\Users\suraj\source\repos\`.
-- `gh repo list SkyDevLab --limit 20` shows template repository `OpenERPBuilderKit`, and no `OpenFlow ERP` repository on `SkyDevLab`.
-- `.gitignore` contains `.env`, `.env.*`, `!.env.example`.
+- Initialized Git repository on branch `main` and pushed to private GitHub repository `https://github.com/SkyDevLab/OpenFlow-ERP.git` (`origin/main`).
+- `.gitignore` excludes `.env`, `.env.*`, `node_modules`, `bin`, `obj` (preserving `!.env.example`).
 
 ---
 
 ## 3. GitHub Actions Run Status
 
-- **Status:** **Not Executed (Blocked)**.
-- **Reason:** Workspace has no `.git` repository or GitHub remote, and remote pushes/workflows require explicit authorization after repository initialization.
-- **Verified CI Configuration (`.github/workflows/ci.yml`):**
-  - `postgres:17` service container with health checks (`pg_isready -U postgres -d openflow_test`).
-  - `OPENERP_REQUIRE_POSTGRES_TESTS: 'true'` and `OPENERP_TEST_POSTGRES_CONNECTION`.
-  - TRX skip guard failing the job if any test has `outcome="NotExecuted"`.
-  - `dotnet tool install --global dotnet-ef --version 10.0.15` + `$GITHUB_PATH` export + `eng/ci/migrations.sh generate` & `validate`.
-  - Parallel `frontend` job (`npm ci`, `npm run build`, `npm test -- --run`).
+- **Status:** **PASSED** — Run [`48133127995`](https://github.com/SkyDevLab/OpenFlow-ERP/actions/runs/48133127995) (`commit fe5383a`, `main`).
+- **Jobs:**
+  - `Build, Format & Test (.NET 10, SQLite + PostgreSQL 17)` (`ID 147714353908`): **PASSED** in `9m3s` (`postgres:17` service container, `OPENERP_REQUIRE_POSTGRES_TESTS=true`, TRX zero-skip guard, `dotnet tool restore`, `eng/ci/migrations.sh generate`, and `eng/ci/migrations.sh validate`).
+  - `Frontend Build & Test (Node 22)` (`ID 147714353511`): **PASSED** in `37s` (`npm ci`, `npm run build`, `npm test -- --run`).
+- **Fixes Applied During CI Validation:**
+  1. `CustomerPaymentService.AllocateAsync` (`5d18877`): Marked newly added `CustomerPaymentAllocation` entities as `EntityState.Added` before `SaveChangesAsync` to prevent EF Core `DetectChanges()` from issuing `UPDATE` (`DbUpdateConcurrencyException`) on tracked `CustomerPayment` allocations.
+  2. `PostgresPurchaseBillTests` & `PostgresSupplierPaymentTests` (`5d18877`): Corrected `isControlAccount` flags (`false` for non-control expense/tax/bank accounts; `true` for `AccountsPayable` control account).
+  3. `PostgresSalesInvoiceTests` & `PostgresP3EndToEndFinancialTests` (`5d18877`, `c1892d4`): Aligned `SourceModule` assertions to `"sales"` / `"purchasing"`, fixed short warehouse-code slicing in `CreateProductAndWarehouseAsync`, and passed `null` idempotency key when testing duplicate posting rejection.
+  4. `BootstrapTests` (`5d18877`, `26184dc`): Updated test admin password to not contain email local part (`"admin"`) and kept `BaseCurrencyCode` / `FiscalYearStartMonth` immutable after initialization.
+  5. `.github/workflows/ci.yml` (`fe5383a`): Switched `Install dotnet-ef tool` step to `dotnet tool restore` matching the repo's `dotnet-tools.json` manifest.
 
 ---
 
@@ -64,9 +66,8 @@ Application builds, formatting, architecture rules, unit tests, offline EF Core 
 
 ## 5. PostgreSQL 17 & Migration Validation Results
 
-- **Live PostgreSQL 17 Server Version & `eng/ci/migrations.sh validate`:** **Not Executed (Blocked — no `psql`/PostgreSQL 17)**.
-- **Offline `eng/ci/migrations.sh generate` Execution:** **PASSED (`exit code 0`)** via Git Bash (`CONFIGURATION=Release bash eng/ci/migrations.sh generate <temp>`).
-  - Discovered and generated `.idempotent.sql` scripts and self-contained EF migration bundles for all **10 module contexts** (7 PostgreSQL + 3 SQLite):
+- **Live PostgreSQL 17 `eng/ci/migrations.sh generate` & `validate` (CI Run `48133127995`):** **PASSED** (`exit code 0`).
+  - Generated `.idempotent.sql` scripts and self-contained EF migration bundles for all **10 module contexts** (7 PostgreSQL + 3 SQLite) and validated clean-database + repeat-idempotency application against PostgreSQL 17 and SQLite:
     1. `PostgresAccountingDbContext` (`OpenFlowErp.Modules.Accounting`)
     2. `PostgresCatalogDbContext` & `SqliteCatalogDbContext` (`OpenFlowErp.Modules.Catalog`)
     3. `PostgresIdentityDbContext` & `SqliteIdentityDbContext` (`OpenFlowErp.Modules.Identity`)
@@ -74,32 +75,30 @@ Application builds, formatting, architecture rules, unit tests, offline EF Core 
     5. `PostgresOrganizationDbContext` (`OpenFlowErp.Modules.Organization`)
     6. `PostgresPurchasingDbContext` (`OpenFlowErp.Modules.Purchasing`)
     7. `PostgresSalesDbContext` (`OpenFlowErp.Modules.Sales`)
-- **Offline Model/Snapshot Parity (`ModuleModelTests`):** **13/13 Passed** (`!HasPendingModelChanges()` across all 7 PostgreSQL and 3 SQLite contexts).
+- **Model/Snapshot Parity (`ModuleModelTests`):** **13/13 Passed** (`!HasPendingModelChanges()` across all 7 PostgreSQL and 3 SQLite contexts).
 - **Non-Postgres Migration & Readiness Tests (`ProductionConfigurationTests|ReadinessTests|SqliteMigrationTests|InventoryMigrationTests`):** **14/14 Passed**.
 
 ---
 
-## 6. Test Counts Summary (Locally Verified)
+## 6. Test Counts Summary (CI Run `48133127995`)
 
 | Suite / Command | Passed | Failed | Skipped | Notes |
 |---|---|---|---|---|
-| `dotnet format OpenFlowErp.sln --verify-no-changes --no-restore` | — | — | — | Exit code `0` |
-| `dotnet build OpenFlowErp.sln -c Release --no-restore` | — | — | — | `0` Warnings, `0` Errors |
+| `dotnet format OpenFlowErp.sln --verify-no-changes` | — | — | — | Exit code `0` |
+| `dotnet build OpenFlowErp.sln -c Release` | — | — | — | `0` Warnings, `0` Errors |
 | `OpenFlowErp.Tests.Unit` | **162** | 0 | 0 | Includes 13 `ModuleModelTests` |
 | `OpenFlowErp.Tests.Architecture` | **77** | 0 | 0 | All modular-monolith & Postgres-only rules |
-| `OpenFlowErp.Tests.Integration` (filtered HTTP/SQLite/Migration/Readiness runs) | **76** | 0 | 0 | 62 auth/valuation/identity + 14 config/readiness/sqlite migrations |
-| `[PostgresFact]` tests w/ `OPENERP_REQUIRE_POSTGRES_TESTS=true` | 0 | Failed cleanly | 0 | Verified fail-fast (`OPENERP_TEST_POSTGRES_CONNECTION is not set`) |
-| Frontend `npm run build` (`tsc -b && vite build`) | — | — | — | `198` modules built cleanly |
-| Frontend `vitest run --run` | **27** | 0 | 0 | 8 test files |
+| `OpenFlowErp.Tests.Integration` (PostgreSQL 17 + SQLite) | **220** | 0 | 0 | `OPENERP_REQUIRE_POSTGRES_TESTS=true`; TRX zero-skip check passed |
+| `eng/ci/migrations.sh generate` & `validate` | — | — | — | All 7 Postgres + 3 SQLite contexts verified on PostgreSQL 17 |
+| Frontend `npm run build` (`tsc -b && vite build`) | — | — | — | Clean build |
+| Frontend `vitest run --run` | **8 files** | 0 | 0 | `27` tests in local Vitest run; `8 passed (8)` files in CI |
 
 ---
 
 ## 7. Purchasing, Sales, Accounting & Backup/Restore Live Runs
 
-- **Purchasing E2E on PostgreSQL 17:** **Not Executed (Blocked — no PostgreSQL 17)**.
-- **Sales E2E on PostgreSQL 17:** **Not Executed (Blocked — no PostgreSQL 17)**.
-- **Accounting GL / Trial Balance Reconciliation on PostgreSQL 17:** **Not Executed (Blocked — no PostgreSQL 17)**.
-- **Backup & Restore (`eng/backup/backup-postgres.sh`, `eng/backup/restore-postgres.sh`):** **Not Executed (Blocked — no `pg_dump`/`pg_restore`/Docker)**.
+- **Purchasing, Sales & Accounting E2E on PostgreSQL 17 (`[PostgresFact]` integration suites in CI):** **PASSED** (`PostgresPurchaseBillTests`, `PostgresSupplierPaymentTests`, `PostgresSalesInvoiceTests`, `PostgresCustomerPaymentTests`, `PostgresP3EndToEndFinancialTests`, `PostgresAccountingTests`, `PostgresFinancialReportingTests`, `BootstrapTests`).
+- **Backup & Restore (`eng/backup/backup-postgres.sh`, `eng/backup/restore-postgres.sh`):** **Not Executed (Blocked — no `pg_dump`/`pg_restore`/Docker locally)**.
 
 ---
 
