@@ -86,7 +86,9 @@ jobs:
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
       - name: Generate EF Core migration artifacts
-        run: bash eng/ci/migrations.sh generate artifacts/migrations
+        run: |
+          export PATH="$HOME/.dotnet/tools:$PATH"
+          bash eng/ci/migrations.sh generate artifacts/migrations
 
       - name: Validate EF Core migrations against PostgreSQL 17
         env:
