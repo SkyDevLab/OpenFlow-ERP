@@ -1,0 +1,111 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-openflowerp}
+      POSTGRES_USER: ${POSTGRES_USER:-openflowerp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - openflow_pgdata:/var/lib/postgresql/data
+    # Database is intentionally NOT exposed on 0.0.0.0:5432.
+    # For local-only administrative access, uncomment the loopback binding below:
+    # ports:
+    #   - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-openflowerp} -d $${POSTGRES_DB:-openflowerp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - openflow_internal
+
+  migrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: "no"
+    command: ["--migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__Provider: PostgreSQL
+      Database__ConnectionString: Host=postgres;Port=5432;Database=${POSTGRES_DB:-openflowerp};Username=${POSTGRES_USER:-openflowerp};Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      Database__AutoMigrateOnStartup: "false"
+      Identity__Jwt__SigningKey: ${IDENTITY_JWT_SIGNING_KEY:?IDENTITY_JWT_SIGNING_KEY is required}
+      Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGIN:-http://localhost:8080}
+      Security__RequireHttpsRedirection: ${API_REQUIRE_HTTPS_REDIRECTION:-false}
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - openflow_internal
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrator:
+        condition: service_completed_successfully
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      Database__Provider: PostgreSQL
+      Database__ConnectionString: Host=postgres;Port=5432;Database=${POSTGRES_DB:-openflowerp};Username=${POSTGRES_USER:-openflowerp};Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      Database__AutoMigrateOnStartup: "false"
+      Identity__Jwt__SigningKey: ${IDENTITY_JWT_SIGNING_KEY:?IDENTITY_JWT_SIGNING_KEY is required}
+      Bootstrap__Enabled: ${BOOTSTRAP_ENABLED:-false}
+      Identity__BootstrapAdmin__Enabled: ${IDENTITY_BOOTSTRAP_ADMIN_ENABLED:-false}
+      Identity__BootstrapAdmin__Email: ${IDENTITY_BOOTSTRAP_ADMIN_EMAIL:-}
+      Identity__BootstrapAdmin__DisplayName: ${IDENTITY_BOOTSTRAP_ADMIN_DISPLAY_NAME:-System Administrator}
+      Identity__BootstrapAdmin__Password: ${IDENTITY_BOOTSTRAP_ADMIN_PASSWORD:-}
+      Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGIN:-http://localhost:8080}
+      Security__RequireHttpsRedirection: ${API_REQUIRE_HTTPS_REDIRECTION:-false}
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://localhost:8080/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - openflow_internal
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - openflow_internal
+
+volumes:
+  openflow_pgdata:
+
+networks:
+  openflow_internal:
+    driver: bridge

@@ -1,0 +1,57 @@
+# .NET / Visual Studio / Rider
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+*.DotSettings.user
+TestResults/
+coverage/
+*.nupkg
+*.snupkg
+
+# Databases (local dev)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Node / React / TypeScript
+node_modules/
+dist/
+build/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+appsettings.Development.local.json
+
+# Docker / Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# CI / migration outputs and temp files
+artifacts/
+efbundle
+efbundle.exe
+*.tmp
+*.bak
+*.swp
+~$*

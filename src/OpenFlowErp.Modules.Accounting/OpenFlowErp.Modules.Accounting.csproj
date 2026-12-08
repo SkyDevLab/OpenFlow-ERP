@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenFlowErp.Core\OpenFlowErp.Core.csproj" />
+    <ProjectReference Include="..\OpenFlowErp.Infrastructure\OpenFlowErp.Infrastructure.csproj" />
+    <ProjectReference Include="..\OpenFlowErp.Modules.Accounting.Contracts\OpenFlowErp.Modules.Accounting.Contracts.csproj" />
+    <ProjectReference Include="..\OpenFlowErp.Modules.Organization.Contracts\OpenFlowErp.Modules.Organization.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OpenFlowErp.Api" />
+    <InternalsVisibleTo Include="OpenFlowErp.Tests.Unit" />
+    <InternalsVisibleTo Include="OpenFlowErp.Tests.Integration" />
+    <InternalsVisibleTo Include="OpenFlowErp.Tests.Architecture" />
+  </ItemGroup>
+
+</Project>

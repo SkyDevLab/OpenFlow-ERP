@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenFlowErp.Core\OpenFlowErp.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build-and-test:
+    name: Build, Format & Test (.NET 10, SQLite + PostgreSQL 17)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: openflow_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d openflow_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Verify PostgreSQL readiness
+        run: |
+          for i in $(seq 1 15); do
+            if pg_isready -h localhost -p 5432 -U postgres -d openflow_test; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::PostgreSQL service failed to become ready."
+          exit 1
+
+      - name: Restore dependencies
+        run: dotnet restore OpenFlowErp.sln
+
+      - name: Verify code formatting
+        run: dotnet format OpenFlowErp.sln --verify-no-changes --no-restore
+
+      - name: Build (Release)
+        run: dotnet build OpenFlowErp.sln -c Release --no-restore
+
+      - name: Run complete test suite (PostgreSQL mandatory)
+        env:
+          OPENERP_REQUIRE_POSTGRES_TESTS: 'true'
+          OPENERP_TEST_POSTGRES_CONNECTION: 'Host=localhost;Port=5432;Database=openflow_test;Username=postgres;Password=postgres'
+        run: dotnet test OpenFlowErp.sln -c Release --no-build --logger "trx" --results-directory TestResults
+
+      - name: Fail if any test was skipped
+        run: |
+          if [ ! -d TestResults ] || [ -z "$(ls -A TestResults/*.trx 2>/dev/null)" ]; then
+            echo "::error::No TRX test result files were produced."
+            exit 1
+          fi
+          if grep -l 'outcome="NotExecuted"' TestResults/*.trx; then
+            echo "::error::One or more tests were skipped. All PostgreSQL tests must execute in CI."
+            exit 1
+          fi
+
+      - name: Install dotnet-ef tool
+        run: |
+          dotnet tool install --global dotnet-ef --version 10.0.15
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      - name: Generate EF Core migration artifacts
+        run: bash eng/ci/migrations.sh generate artifacts/migrations
+
+      - name: Validate EF Core migrations against PostgreSQL 17
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: bash eng/ci/migrations.sh validate artifacts/migrations
+
+  frontend:
+    name: Frontend Build & Test (Node 22)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Run frontend tests
+        run: npm test -- --run

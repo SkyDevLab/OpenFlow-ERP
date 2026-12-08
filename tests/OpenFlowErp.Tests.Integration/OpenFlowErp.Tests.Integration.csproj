@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OpenFlowErp.Api\OpenFlowErp.Api.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Core\OpenFlowErp.Core.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Infrastructure\OpenFlowErp.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Identity\OpenFlowErp.Modules.Identity.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Catalog\OpenFlowErp.Modules.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Catalog.Contracts\OpenFlowErp.Modules.Catalog.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Inventory\OpenFlowErp.Modules.Inventory.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Organization\OpenFlowErp.Modules.Organization.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Organization.Contracts\OpenFlowErp.Modules.Organization.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Accounting\OpenFlowErp.Modules.Accounting.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Accounting.Contracts\OpenFlowErp.Modules.Accounting.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>
