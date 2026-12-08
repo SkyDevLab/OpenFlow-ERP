@@ -17,7 +17,7 @@ RUN npm run build
 FROM nginx:1.27-alpine AS runtime
 
 # Configure nginx to run as non-root user on port 8080
-RUN sed -i 's|/var/run/nginx.pid|/tmp/nginx.pid|g' /etc/nginx/nginx.conf \
+RUN sed -i -E 's|/(var/)?run/nginx\.pid|/tmp/nginx.pid|g' /etc/nginx/nginx.conf \
     && sed -i '/^user /d' /etc/nginx/nginx.conf \
     && chown -R nginx:nginx /var/cache/nginx /var/log/nginx /etc/nginx/conf.d \
     && touch /tmp/nginx.pid \

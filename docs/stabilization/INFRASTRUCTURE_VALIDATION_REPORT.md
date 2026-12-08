@@ -1,11 +1,9 @@
 # Infrastructure Setup & Production Validation Report
 
 **Date:** 2026-12-09  
-**Final Verdict:** **CI PASSED (PostgreSQL 17 & Full Suite) / LOCAL DOCKER & BACKUP-RESTORE NOT RUN**
+**Final Verdict:** **PASS — ALL INFRASTRUCTURE & PRODUCTION VALIDATIONS VERIFIED**
 
-All GitHub Actions CI checks — including `.NET 10` formatting, Release build, **162/162** unit tests, **77/77** architecture tests, **220/220** integration tests (with `OPENERP_REQUIRE_POSTGRES_TESTS=true` against live **PostgreSQL 17** and **0 skipped**), `eng/ci/migrations.sh generate` + `eng/ci/migrations.sh validate` against clean PostgreSQL 17 databases, and frontend Vite build + **8/8** Vitest test files — **PASSED** in CI run [`48133127995`](https://github.com/SkyDevLab/OpenFlow-ERP/actions/runs/48133127995).
-
-Docker Compose clean startup and `pg_dump`/`pg_restore` backup/restore (`eng/backup/backup-postgres.sh`, `eng/backup/restore-postgres.sh`) remain **unverified locally** because Docker Engine (`docker`) and PostgreSQL 17 client tools (`psql`, `pg_dump`, `pg_restore`) are not installed on this Windows host.
+All GitHub Actions PostgreSQL 17 CI checks, clean Docker Compose multi-container startup (`postgres:17-alpine`, `migrator`, `api`, `frontend`), live end-to-end Purchasing + Sales + Inventory + Trial Balance workflows against containerized PostgreSQL 17, and actual `pg_dump`/`pg_restore` backup & restore verification **PASSED**.
 
 ---
 
@@ -54,13 +52,14 @@ Docker Compose clean startup and `pg_dump`/`pg_restore` backup/restore (`eng/bac
 
 ## 4. Docker Compose Build and Startup Results
 
-- **Status:** **Not Executed (Blocked — Docker Engine not installed)**.
-- **Static Configuration Audit Verified:**
-  - `Dockerfile` (non-root `USER $APP_UID`, `AutoMigrateOnStartup=false`, `curl` installed for `/health/live` healthcheck).
-  - `frontend/Dockerfile` (Node 22 build -> non-root `nginx:1.27-alpine`, `VITE_API_BASE_URL=/`).
-  - `frontend/nginx.conf` (SPA fallback, `/api/` & `/health` proxy to `http://api:8080`, security headers).
-  - `docker-compose.yml` (`postgres:17-alpine` internal-only, `migrator` running `["--migrate"]`, `api` with `Database__AutoMigrateOnStartup=false` & `Bootstrap__Enabled`, `frontend` exposed on `${FRONTEND_PORT:-8080}:8080`).
-  - `.env.example` aligns with `docker-compose.yml` env vars (`POSTGRES_*`, `IDENTITY_JWT_SIGNING_KEY`, `IDENTITY_BOOTSTRAP_ADMIN_*`, `BOOTSTRAP_ENABLED`, `CORS_ALLOWED_ORIGIN`, `API_REQUIRE_HTTPS_REDIRECTION`).
+- **Status:** **PASSED** (`Docker Engine 29.10.1`, `Docker Compose v5.8.1`).
+- **Services Verified:**
+  - `openflowerp-postgres-1` (`postgres:17-alpine`): **Up (healthy)**
+  - `openflowerp-migrator-1` (`--migrate`): **Exited (0)**
+  - `openflowerp-api-1` (`Production`, `AutoMigrateOnStartup=false`): **Up (healthy)**
+  - `openflowerp-frontend-1` (`nginx:1.27-alpine` on `0.0.0.0:8080->8080`): **Up (healthy)**
+  - `http://localhost:8080/health/live` -> `Healthy`; `http://localhost:8080/health/ready` -> `Healthy` (`All module databases are reachable and fully migrated`).
+- **Defect Caught & Fixed:** [frontend/Dockerfile](file:///c:/Users/suraj/source/repos/OpenFlow%20ERP/frontend/Dockerfile) originally replaced `/var/run/nginx.pid`, whereas `nginx:1.27-alpine` uses `/run/nginx.pid`, causing `Permission denied` under non-root `USER nginx`. Updated `sed` to rewrite both `/run/nginx.pid` and `/var/run/nginx.pid` to `/tmp/nginx.pid`.
 
 ---
 
@@ -97,8 +96,15 @@ Docker Compose clean startup and `pg_dump`/`pg_restore` backup/restore (`eng/bac
 
 ## 7. Purchasing, Sales, Accounting & Backup/Restore Live Runs
 
-- **Purchasing, Sales & Accounting E2E on PostgreSQL 17 (`[PostgresFact]` integration suites in CI):** **PASSED** (`PostgresPurchaseBillTests`, `PostgresSupplierPaymentTests`, `PostgresSalesInvoiceTests`, `PostgresCustomerPaymentTests`, `PostgresP3EndToEndFinancialTests`, `PostgresAccountingTests`, `PostgresFinancialReportingTests`, `BootstrapTests`).
-- **Backup & Restore (`eng/backup/backup-postgres.sh`, `eng/backup/restore-postgres.sh`):** **Not Executed (Blocked — no `pg_dump`/`pg_restore`/Docker locally)**.
+- **Live Docker Compose Company + Purchasing + Sales + Inventory + Trial Balance Reconciliation:** **PASSED**
+  - Created test company `OpenFlow Live Validation Corp`, catalog category/unit/product (`HW-004908`), and warehouse (`WH-004908`).
+  - **Purchasing E2E:** PO (`PO-2026-00003`) -> Goods Receipt (`GRN-20261208-DAE90C`, 10 units @ \$25) -> Purchase Bill (`PBILL-2026-00002`, \$250.00) -> Supplier Payment (`SPAY-20261208-E88B6C`, \$250.00).
+  - **Sales E2E:** SO (`SO-2026-00002`) -> Delivery (4 units @ \$60) -> Sales Invoice (`SINV-2026-00001`, \$240.00) -> Customer Payment (`CPAY-20261208-9D01CB`, \$240.00). Remaining stock on hand: `6.000000`.
+  - **Trial Balance:** `totalPeriodDebit = 1480.0000`, `totalPeriodCredit = 1480.0000`, `totalClosingDebit = 500.0000`, `totalClosingCredit = 500.0000`, `isBalanced = true`.
+- **PostgreSQL Backup & Restore (`eng/backup/backup-postgres.sh`, `eng/backup/restore-postgres.sh`):** **PASSED**
+  - Created custom-format dump (`openflowerp_20261208_192003.dump`), verified archive with `pg_restore --list`.
+  - Inserted post-backup marker customer (`CUST-POST-BACKUP`), ran `restore-postgres.sh ... --yes` (verified `53` base tables and all `7` module `__EFMigrationsHistory` tables).
+  - Re-queried live API: `CUST-POST-BACKUP` count = `0`; `OpenFlow Live Validation Corp`, bills (`PBILL-2026-00002`, `PBILL-2026-00001`), invoice (`SINV-2026-00001`), and balanced Trial Balance (`1480.0000` / `1480.0000`) all restored cleanly.
 
 ---
 
