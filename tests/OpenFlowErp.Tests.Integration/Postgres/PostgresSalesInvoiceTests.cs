@@ -227,7 +227,7 @@ public sealed class PostgresSalesInvoiceTests : IClassFixture<PostgresDatabaseFi
 
             var invoices = scope.ServiceProvider.GetRequiredService<SalesInvoiceService>();
             var dupEx = await Assert.ThrowsAsync<SalesDomainException>(() =>
-                invoices.PostInvoiceAsync(posted.Id, "post-key-2", null));
+                invoices.PostInvoiceAsync(posted.Id, null, null));
             Assert.Equal(SalesErrorKind.Conflict, dupEx.Kind);
         }
     }

@@ -141,7 +141,7 @@ public sealed class BootstrapTests : IClassFixture<PostgresDatabaseFixture>, IAs
             var sequenceService = modifyScope.ServiceProvider.GetRequiredService<NumberSequenceService>();
 
             await companyService.UpsertSettingsAsync(
-                new UpsertCompanySettingsRequest("GBP", 4, "Europe/London", "dd/MM/yyyy", false, MarkInitialized: true));
+                new UpsertCompanySettingsRequest("EUR", 4, "Europe/London", "dd/MM/yyyy", false, MarkInitialized: true));
 
             await companyService.UpsertProfileAsync(
                 new UpsertCompanyProfileRequest("Modified Corp", null, null, null, null, null, null, null, null, null, null, null));
@@ -168,7 +168,7 @@ public sealed class BootstrapTests : IClassFixture<PostgresDatabaseFixture>, IAs
 
             var settings = await companyService.GetSettingsAsync();
             Assert.NotNull(settings);
-            Assert.Equal("GBP", settings.BaseCurrencyCode);
+            Assert.Equal("EUR", settings.BaseCurrencyCode);
             Assert.Equal(4, settings.FiscalYearStartMonth);
             Assert.Equal("Europe/London", settings.DefaultTimezoneId);
             Assert.Equal("dd/MM/yyyy", settings.DateFormat);
