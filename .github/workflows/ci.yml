@@ -81,14 +81,10 @@ jobs:
           fi
 
       - name: Install dotnet-ef tool
-        run: |
-          dotnet tool install --global dotnet-ef --version 10.0.15
-          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+        run: dotnet tool restore
 
       - name: Generate EF Core migration artifacts
-        run: |
-          export PATH="$HOME/.dotnet/tools:$PATH"
-          bash eng/ci/migrations.sh generate artifacts/migrations
+        run: bash eng/ci/migrations.sh generate artifacts/migrations
 
       - name: Validate EF Core migrations against PostgreSQL 17
         env:
