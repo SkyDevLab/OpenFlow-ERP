@@ -15,7 +15,7 @@ RUN dotnet publish src/OpenFlowErp.Api/OpenFlowErp.Api.csproj \
     --no-restore \
     /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 
 # Install curl for container HEALTHCHECK, then clean apt cache
