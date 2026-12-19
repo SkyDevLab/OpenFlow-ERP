@@ -158,6 +158,16 @@ public sealed class QueryPlanValidator
                 return new QueryPlanValidationResult(false, ErrorMessage: "SortBy contains unsafe characters.");
             }
 
+            var allowedSort = intentMetadata.AllowedSortFields is { Count: > 0 }
+                ? new HashSet<string>(intentMetadata.AllowedSortFields, StringComparer.OrdinalIgnoreCase)
+                : null;
+            if (allowedSort is null || !allowedSort.Contains(plan.SortBy.Trim()))
+            {
+                return new QueryPlanValidationResult(
+                    false,
+                    ErrorMessage: $"SortBy field '{plan.SortBy}' is not allowed for intent '{intentMetadata.IntentId}'.");
+            }
+
             sanitizedSortBy = plan.SortBy.Trim();
         }
 

@@ -47,7 +47,8 @@ public sealed record SupportedIntentMetadata(
     IReadOnlyList<string> Synonyms,
     IReadOnlyList<string> ExampleQuestions,
     IReadOnlyList<string> AllowedFilters,
-    IReadOnlyList<string> AllowedGroupByFields);
+    IReadOnlyList<string> AllowedGroupByFields,
+    IReadOnlyList<string>? AllowedSortFields = null);
 
 public sealed record ModuleMetadata(
     string ModuleId,

@@ -241,8 +241,20 @@ public sealed class LocalNlpQueryProvider : IQueryUnderstandingProvider
 
         foreach (var module in modules)
         {
+            var permittedIntents = context.UserPermissions.Count == 0
+                ? module.SupportedIntents
+                : module.SupportedIntents
+                    .Where(i => string.IsNullOrEmpty(i.RequiredPermission) ||
+                                context.UserPermissions.Contains(i.RequiredPermission))
+                    .ToList();
+
+            if (permittedIntents.Count == 0)
+            {
+                continue;
+            }
+
             sb.Append("- module: ").Append(module.ModuleId).Append(" (").Append(module.ModuleName).AppendLine(")");
-            foreach (var intent in module.SupportedIntents)
+            foreach (var intent in permittedIntents)
             {
                 sb.Append("  * intent: ").Append(intent.IntentId)
                     .Append(" | ").Append(intent.Description);

@@ -23,10 +23,16 @@ internal static class AssistantEndpoints
             AssistantOrchestrator orchestrator,
             CancellationToken ct) =>
         {
+            if (string.IsNullOrWhiteSpace(request.Question) || request.Question.Length > 1000)
+            {
+                return Results.BadRequest(new { error = "Question must be between 1 and 1000 characters." });
+            }
+
             var response = await orchestrator.AskAsync(request.Question, request.Mode, user, ct);
             return Results.Ok(response);
         })
-        .RequirePermission(AssistantPermissions.Query);
+        .RequirePermission(AssistantPermissions.Query)
+        .RequireRateLimiting(AssistantModule.AssistantRateLimitPolicy);
 
         group.MapGet("/capabilities", async (
             ClaimsPrincipal user,

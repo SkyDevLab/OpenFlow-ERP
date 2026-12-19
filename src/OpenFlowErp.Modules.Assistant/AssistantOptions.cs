@@ -16,7 +16,7 @@ public sealed class AssistantOptions
 
     public string ModelName { get; set; } = "qwen3:0.6b";
 
-    public string ModelPath { get; set; } = @"C:\Users\suraj\Downloads\Qwen3-0.6B-Q4_K_M.gguf";
+    public string ModelPath { get; set; } = string.Empty;
 
     public int RequestTimeoutSeconds { get; set; } = 15;
 

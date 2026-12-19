@@ -1,3 +1,7 @@
+using System.Security.Claims;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,6 +15,7 @@ namespace OpenFlowErp.Modules.Assistant;
 
 public sealed class AssistantModule : IWebModule, IPermissionProvider
 {
+    internal const string AssistantRateLimitPolicy = "assistant-query";
     public string Name => AssistantPermissions.ModuleName;
 
     public string DisplayName => "AI Assistant";
@@ -39,6 +44,23 @@ public sealed class AssistantModule : IWebModule, IPermissionProvider
         services.AddScoped<RuleBasedQueryProvider>();
         services.AddScoped<QueryPlanValidator>();
         services.AddScoped<AssistantOrchestrator>();
+
+        services.AddRateLimiter(options =>
+        {
+            options.AddPolicy(AssistantRateLimitPolicy, httpContext =>
+            {
+                var partitionKey = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier)
+                    ?? httpContext.Connection.RemoteIpAddress?.ToString()
+                    ?? "anonymous";
+                return RateLimitPartition.GetFixedWindowLimiter(partitionKey, _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 30,
+                    Window = TimeSpan.FromMinutes(1),
+                    QueueLimit = 0,
+                    AutoReplenishment = true
+                });
+            });
+        });
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)

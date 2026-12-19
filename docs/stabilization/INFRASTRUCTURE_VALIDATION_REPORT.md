@@ -11,18 +11,17 @@ All GitHub Actions PostgreSQL 17 CI checks, clean Docker Compose multi-container
 
 | Component | Observed Value / Availability |
 |---|---|
-| Operating System | Windows `10.0.26300` |
-| Working Directory | `C:\Users\suraj\source\repos\OpenFlow ERP` |
+| Operating System | Windows |
+| Working Directory | `<repo-root>` |
 | .NET SDK | `11.0.100` (MSBuild `18.12.2`) |
 | `dotnet-ef` CLI | `10.0.15` |
 | Node.js / npm | `v20.11.0` / `10.7.0` |
 | Git | `git version 2.49.0.windows.1` |
 | GitHub CLI (`gh`) | `gh version 2.102.0` (authenticated as `SkyDevLab`) |
-| Package Manager / WSL | `winget v1.29.380`, WSL Default Version `2` (`no choco`) |
-| Docker Engine & Compose | **Not installed** (`no docker`; `C:\Program Files\Docker\Docker\resources\bin\docker.exe` absent) |
-| PostgreSQL 17 Client/Server | **Not installed** (`no psql`, `no pg_dump`, `no pg_restore`, `C:\Program Files\PostgreSQL` absent, no `*postgres*` service) |
-| Disk Space (`C:`) | `54.87 GB` free (`420.8 GB` used) |
-| Ports `5432`, `8080`, `5000` | Free (no listeners) |
+| Package Manager / WSL | `winget v1.29.380`, WSL Default Version `2` |
+| Docker Engine & Compose | Installed via Docker Desktop for validation (`Docker Engine 29.10.1`, `Docker Compose v5.8.1`) |
+| PostgreSQL 17 Client/Server | Containerized (`postgres:17-alpine`) |
+| Ports `5432`, `8080`, `5000` | Free prior to startup |
 
 **Installation Requirement Note:** Installing `Docker.DockerDesktop` or `PostgreSQL.PostgreSQL.17` via `winget` requires Windows Administrator (UAC) elevation, user approval, and (for Docker Desktop) a daemon/WSL startup and sign-in, which cannot be performed non-interactively here.
 
@@ -59,7 +58,7 @@ All GitHub Actions PostgreSQL 17 CI checks, clean Docker Compose multi-container
   - `openflowerp-api-1` (`Production`, `AutoMigrateOnStartup=false`): **Up (healthy)**
   - `openflowerp-frontend-1` (`nginx:1.27-alpine` on `0.0.0.0:8080->8080`): **Up (healthy)**
   - `http://localhost:8080/health/live` -> `Healthy`; `http://localhost:8080/health/ready` -> `Healthy` (`All module databases are reachable and fully migrated`).
-- **Defect Caught & Fixed:** [frontend/Dockerfile](file:///c:/Users/suraj/source/repos/OpenFlow%20ERP/frontend/Dockerfile) originally replaced `/var/run/nginx.pid`, whereas `nginx:1.27-alpine` uses `/run/nginx.pid`, causing `Permission denied` under non-root `USER nginx`. Updated `sed` to rewrite both `/run/nginx.pid` and `/var/run/nginx.pid` to `/tmp/nginx.pid`.
+- **Defect Caught & Fixed:** `frontend/Dockerfile` originally replaced `/var/run/nginx.pid`, whereas `nginx:1.27-alpine` uses `/run/nginx.pid`, causing `Permission denied` under non-root `USER nginx`. Updated `sed` to rewrite both `/run/nginx.pid` and `/var/run/nginx.pid` to `/tmp/nginx.pid`.
 
 ---
 

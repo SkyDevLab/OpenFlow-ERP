@@ -40,14 +40,14 @@ services:
       Identity__Jwt__SigningKey: ${IDENTITY_JWT_SIGNING_KEY:?IDENTITY_JWT_SIGNING_KEY is required}
       Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGIN:-http://localhost:8080}
       Security__RequireHttpsRedirection: ${API_REQUIRE_HTTPS_REDIRECTION:-false}
+      ReverseProxy__UseForwardedHeaders: ${REVERSE_PROXY_USE_FORWARDED_HEADERS:-true}
+      ReverseProxy__KnownNetworks__0: ${REVERSE_PROXY_KNOWN_NETWORK:-172.16.0.0/12}
       Assistant__Enabled: ${ASSISTANT_ENABLED:-true}
       Assistant__DefaultMode: ${ASSISTANT_DEFAULT_MODE:-Hybrid}
       Assistant__LocalNlpEndpoint: ${ASSISTANT_LOCAL_NLP_ENDPOINT:-http://host.docker.internal:8085/v1/chat/completions}
       Assistant__LocalNlpFormat: ${ASSISTANT_LOCAL_NLP_FORMAT:-OpenAI}
       Assistant__ModelName: ${ASSISTANT_MODEL_NAME:-qwen3-0.6b}
       Assistant__RequestTimeoutSeconds: ${ASSISTANT_REQUEST_TIMEOUT_SECONDS:-30}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     security_opt:
       - no-new-privileges:true
     networks:
@@ -77,6 +77,8 @@ services:
       Identity__BootstrapAdmin__Password: ${IDENTITY_BOOTSTRAP_ADMIN_PASSWORD:-}
       Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGIN:-http://localhost:8080}
       Security__RequireHttpsRedirection: ${API_REQUIRE_HTTPS_REDIRECTION:-false}
+      ReverseProxy__UseForwardedHeaders: ${REVERSE_PROXY_USE_FORWARDED_HEADERS:-true}
+      ReverseProxy__KnownNetworks__0: ${REVERSE_PROXY_KNOWN_NETWORK:-172.16.0.0/12}
       Assistant__Enabled: ${ASSISTANT_ENABLED:-true}
       Assistant__DefaultMode: ${ASSISTANT_DEFAULT_MODE:-Hybrid}
       Assistant__LocalNlpEndpoint: ${ASSISTANT_LOCAL_NLP_ENDPOINT:-http://host.docker.internal:8085/v1/chat/completions}
@@ -107,7 +109,7 @@ services:
       api:
         condition: service_healthy
     ports:
-      - "${FRONTEND_PORT:-8080}:8080"
+      - "${FRONTEND_BIND_ADDRESS:-127.0.0.1}:${FRONTEND_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/"]
       interval: 30s

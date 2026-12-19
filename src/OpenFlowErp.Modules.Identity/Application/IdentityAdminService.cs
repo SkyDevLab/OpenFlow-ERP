@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using OpenFlowErp.Modules.Identity.Domain;
 using OpenFlowErp.Modules.Identity.Persistence;
@@ -257,7 +258,7 @@ internal sealed class IdentityAdminService
 
         var role = new Role(request.Name, request.Description);
         _dbContext.Roles.Add(role);
-        _dbContext.SecurityAuditLogs.Add(new SecurityAuditLog("RoleCreated", _timeProvider.GetUtcNow(), actorUserId, detailsJson: $"{{\"role\":\"{role.Name}\"}}", ipAddress: ipAddress));
+        _dbContext.SecurityAuditLogs.Add(new SecurityAuditLog("RoleCreated", _timeProvider.GetUtcNow(), actorUserId, detailsJson: JsonSerializer.Serialize(new { role = role.Name }), ipAddress: ipAddress));
         await _dbContext.SaveChangesAsync(ct);
 
         return new RoleDto(role.Id, role.Name, role.Description, role.IsSystemRole, role.IsActive, []);
@@ -275,7 +276,7 @@ internal sealed class IdentityAdminService
         }
 
         role.Update(request.Name, request.Description);
-        _dbContext.SecurityAuditLogs.Add(new SecurityAuditLog("RoleUpdated", _timeProvider.GetUtcNow(), actorUserId, detailsJson: $"{{\"role\":\"{role.Name}\"}}", ipAddress: ipAddress));
+        _dbContext.SecurityAuditLogs.Add(new SecurityAuditLog("RoleUpdated", _timeProvider.GetUtcNow(), actorUserId, detailsJson: JsonSerializer.Serialize(new { role = role.Name }), ipAddress: ipAddress));
         await _dbContext.SaveChangesAsync(ct);
         _authCache.InvalidateAll();
 
@@ -312,7 +313,7 @@ internal sealed class IdentityAdminService
             _dbContext.RolePermissions.Add(new RolePermission(roleId, perm.Id, now));
         }
 
-        _dbContext.SecurityAuditLogs.Add(new SecurityAuditLog("RolePermissionsUpdated", now, actorUserId, detailsJson: $"{{\"role\":\"{role.Name}\"}}", ipAddress: ipAddress));
+        _dbContext.SecurityAuditLogs.Add(new SecurityAuditLog("RolePermissionsUpdated", now, actorUserId, detailsJson: JsonSerializer.Serialize(new { role = role.Name }), ipAddress: ipAddress));
         await _dbContext.SaveChangesAsync(ct);
         _authCache.InvalidateAll();
     }
