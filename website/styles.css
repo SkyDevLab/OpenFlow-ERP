@@ -240,6 +240,15 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.showcase-media-contain {
+  background: #f3f4fa;
+}
+
+.showcase-media-contain img {
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
 .showcase-media img {
   width: 100%;
   height: 100%;
