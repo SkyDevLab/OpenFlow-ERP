@@ -8,8 +8,8 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <EfCoreVersion>10.0.15</EfCoreVersion>
-    <AspNetCoreVersion>10.0.15</AspNetCoreVersion>
-    <ExtensionsVersion>10.0.15</ExtensionsVersion>
+    <AspNetCoreVersion>10.0.16</AspNetCoreVersion>
+    <ExtensionsVersion>10.0.16</ExtensionsVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Runtime">
