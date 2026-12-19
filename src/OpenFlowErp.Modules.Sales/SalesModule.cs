@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OpenFlowErp.Core.AI;
 using OpenFlowErp.Core.Security;
 using OpenFlowErp.Infrastructure.Modules;
 using OpenFlowErp.Infrastructure.Persistence;
+using OpenFlowErp.Modules.Sales.AI;
 using OpenFlowErp.Modules.Sales.Application;
 using OpenFlowErp.Modules.Sales.Endpoints;
 using OpenFlowErp.Modules.Sales.Persistence;
@@ -33,6 +35,10 @@ public sealed class SalesModule : IWebModule, IPermissionProvider
         services.AddScoped<SalesOrderService>();
         services.AddScoped<SalesInvoiceService>();
         services.AddScoped<CustomerPaymentService>();
+
+        services.AddScoped<SalesAiIntegration>();
+        services.AddScoped<IAiModuleMetadataProvider>(sp => sp.GetRequiredService<SalesAiIntegration>());
+        services.AddScoped<IModuleQueryHandler>(sp => sp.GetRequiredService<SalesAiIntegration>());
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)

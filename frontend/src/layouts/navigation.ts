@@ -15,6 +15,10 @@ export const ERP_NAVIGATION: NavSection[] = [
     items: [{ label: 'Dashboard', to: '/' }]
   },
   {
+    title: 'Intelligence',
+    items: [{ label: 'AI Assistant', to: '/assistant', requiredPermission: 'assistant.query' }]
+  },
+  {
     title: 'Catalog',
     items: [
       { label: 'Products', to: '/catalog/products', requiredPermission: 'catalog.products.read' },

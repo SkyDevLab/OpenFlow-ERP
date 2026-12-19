@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OpenFlowErp.Core.AI;
 using OpenFlowErp.Core.Security;
 using OpenFlowErp.Infrastructure.Modules;
 using OpenFlowErp.Infrastructure.Persistence;
 using OpenFlowErp.Modules.Catalog.Contracts;
+using OpenFlowErp.Modules.Inventory.AI;
 using OpenFlowErp.Modules.Inventory.Application;
 using OpenFlowErp.Modules.Inventory.Contracts;
 using OpenFlowErp.Modules.Inventory.Endpoints;
@@ -40,6 +42,10 @@ public sealed class InventoryModule : IWebModule, IPermissionProvider
         services.AddScoped<InventoryValuationQueryService>();
         services.AddScoped<InventoryMovementQueryService>();
         services.AddScoped<IUnitPrecisionChangeGuard, InventoryPrecisionGuard>();
+
+        services.AddScoped<InventoryAiIntegration>();
+        services.AddScoped<IAiModuleMetadataProvider>(sp => sp.GetRequiredService<InventoryAiIntegration>());
+        services.AddScoped<IModuleQueryHandler>(sp => sp.GetRequiredService<InventoryAiIntegration>());
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)

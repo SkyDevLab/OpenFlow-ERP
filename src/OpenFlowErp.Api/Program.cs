@@ -10,6 +10,7 @@ using OpenFlowErp.Infrastructure.Outbox;
 using OpenFlowErp.Infrastructure.Persistence;
 using OpenFlowErp.Infrastructure.Security;
 using OpenFlowErp.Modules.Accounting;
+using OpenFlowErp.Modules.Assistant;
 using OpenFlowErp.Modules.Catalog;
 using OpenFlowErp.Modules.Identity;
 using OpenFlowErp.Modules.Inventory;
@@ -63,6 +64,7 @@ builder.Services.Configure<BootstrapOptions>(
     builder.Configuration.GetSection(BootstrapOptions.SectionName));
 builder.Services.AddScoped<SystemBootstrapService>();
 builder.Services.AddModule<AccountingModule>(builder.Configuration);
+builder.Services.AddModule<AssistantModule>(builder.Configuration);
 
 // Health checks: liveness never touches the database; readiness checks connectivity and pending migrations.
 builder.Services.AddHealthChecks()

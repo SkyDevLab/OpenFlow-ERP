@@ -31,6 +31,7 @@
     <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Accounting\OpenFlowErp.Modules.Accounting.csproj" />
     <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Purchasing\OpenFlowErp.Modules.Purchasing.csproj" />
     <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Sales\OpenFlowErp.Modules.Sales.csproj" />
+    <ProjectReference Include="..\..\src\OpenFlowErp.Modules.Assistant\OpenFlowErp.Modules.Assistant.csproj" />
   </ItemGroup>
 
 </Project>

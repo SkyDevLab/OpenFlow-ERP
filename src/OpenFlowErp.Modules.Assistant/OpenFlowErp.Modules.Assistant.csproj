@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenFlowErp.Core\OpenFlowErp.Core.csproj" />
+    <ProjectReference Include="..\OpenFlowErp.Infrastructure\OpenFlowErp.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OpenFlowErp.Tests.Unit" />
+    <InternalsVisibleTo Include="OpenFlowErp.Tests.Integration" />
+    <InternalsVisibleTo Include="OpenFlowErp.Tests.Architecture" />
+  </ItemGroup>
+
+</Project>

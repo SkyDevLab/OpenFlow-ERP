@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OpenFlowErp.Core.AI;
 using OpenFlowErp.Core.Security;
 using OpenFlowErp.Infrastructure.Modules;
 using OpenFlowErp.Infrastructure.Persistence;
+using OpenFlowErp.Modules.Accounting.AI;
 using OpenFlowErp.Modules.Accounting.Application;
 using OpenFlowErp.Modules.Accounting.Contracts;
 using OpenFlowErp.Modules.Accounting.Endpoints;
@@ -34,6 +36,10 @@ public sealed class AccountingModule : IWebModule, IPermissionProvider
         services.AddScoped<JournalService>();
         services.AddScoped<IAccountingPostingService>(sp => sp.GetRequiredService<JournalService>());
         services.AddScoped<FinancialReportingService>();
+
+        services.AddScoped<AccountingAiIntegration>();
+        services.AddScoped<IAiModuleMetadataProvider>(sp => sp.GetRequiredService<AccountingAiIntegration>());
+        services.AddScoped<IModuleQueryHandler>(sp => sp.GetRequiredService<AccountingAiIntegration>());
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)

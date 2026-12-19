@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OpenFlowErp.Core.AI;
 using OpenFlowErp.Core.Security;
 using OpenFlowErp.Infrastructure.Modules;
 using OpenFlowErp.Infrastructure.Persistence;
+using OpenFlowErp.Modules.Purchasing.AI;
 using OpenFlowErp.Modules.Purchasing.Application;
 using OpenFlowErp.Modules.Purchasing.Endpoints;
 using OpenFlowErp.Modules.Purchasing.Persistence;
@@ -33,6 +35,10 @@ public sealed class PurchasingModule : IWebModule, IPermissionProvider
         services.AddScoped<GoodsReceiptService>();
         services.AddScoped<PurchaseBillService>();
         services.AddScoped<SupplierPaymentService>();
+
+        services.AddScoped<PurchasingAiIntegration>();
+        services.AddScoped<IAiModuleMetadataProvider>(sp => sp.GetRequiredService<PurchasingAiIntegration>());
+        services.AddScoped<IModuleQueryHandler>(sp => sp.GetRequiredService<PurchasingAiIntegration>());
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)

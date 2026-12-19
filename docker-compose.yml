@@ -40,6 +40,14 @@ services:
       Identity__Jwt__SigningKey: ${IDENTITY_JWT_SIGNING_KEY:?IDENTITY_JWT_SIGNING_KEY is required}
       Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGIN:-http://localhost:8080}
       Security__RequireHttpsRedirection: ${API_REQUIRE_HTTPS_REDIRECTION:-false}
+      Assistant__Enabled: ${ASSISTANT_ENABLED:-true}
+      Assistant__DefaultMode: ${ASSISTANT_DEFAULT_MODE:-Hybrid}
+      Assistant__LocalNlpEndpoint: ${ASSISTANT_LOCAL_NLP_ENDPOINT:-http://host.docker.internal:8085/v1/chat/completions}
+      Assistant__LocalNlpFormat: ${ASSISTANT_LOCAL_NLP_FORMAT:-OpenAI}
+      Assistant__ModelName: ${ASSISTANT_MODEL_NAME:-qwen3-0.6b}
+      Assistant__RequestTimeoutSeconds: ${ASSISTANT_REQUEST_TIMEOUT_SECONDS:-30}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     security_opt:
       - no-new-privileges:true
     networks:
@@ -69,6 +77,14 @@ services:
       Identity__BootstrapAdmin__Password: ${IDENTITY_BOOTSTRAP_ADMIN_PASSWORD:-}
       Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGIN:-http://localhost:8080}
       Security__RequireHttpsRedirection: ${API_REQUIRE_HTTPS_REDIRECTION:-false}
+      Assistant__Enabled: ${ASSISTANT_ENABLED:-true}
+      Assistant__DefaultMode: ${ASSISTANT_DEFAULT_MODE:-Hybrid}
+      Assistant__LocalNlpEndpoint: ${ASSISTANT_LOCAL_NLP_ENDPOINT:-http://host.docker.internal:8085/v1/chat/completions}
+      Assistant__LocalNlpFormat: ${ASSISTANT_LOCAL_NLP_FORMAT:-OpenAI}
+      Assistant__ModelName: ${ASSISTANT_MODEL_NAME:-qwen3-0.6b}
+      Assistant__RequestTimeoutSeconds: ${ASSISTANT_REQUEST_TIMEOUT_SECONDS:-30}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://localhost:8080/health/live"]
       interval: 30s

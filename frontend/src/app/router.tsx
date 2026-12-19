@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '../auth/ProtectedRoute';
 import { ChartOfAccountsPage } from '../features/accounting/pages/ChartOfAccountsPage';
+import { AssistantPage } from '../features/assistant/AssistantPage';
 import { GeneralLedgerPage } from '../features/accounting/pages/GeneralLedgerPage';
 import { JournalEntriesPage } from '../features/accounting/pages/JournalEntriesPage';
 import { JournalEntryDetailPage } from '../features/accounting/pages/JournalEntryDetailPage';
@@ -406,6 +407,16 @@ export function AppRoutes() {
           element={
             <ProtectedRoute requiredPermission="identity.roles.read">
               <RolesPage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Intelligence */}
+        <Route
+          path="/assistant"
+          element={
+            <ProtectedRoute requiredPermission="assistant.query">
+              <AssistantPage />
             </ProtectedRoute>
           }
         />

@@ -1,130 +1,107 @@
-# OpenFlowErp
+# OpenFlow ERP
 
-[![Status: Early Development](https://img.shields.io/badge/status-early%20development-orange.svg)](#project-status)
+[![CI](https://github.com/SkyDevLab/OpenFlow-ERP/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyDevLab/OpenFlow-ERP/actions/workflows/ci.yml)
+[![Docs & Website](https://github.com/SkyDevLab/OpenFlow-ERP/actions/workflows/pages.yml/badge.svg)](https://skydevlab.github.io/OpenFlow-ERP/)
+[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4.svg)](https://dotnet.microsoft.com/)
+[![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-61DAFB.svg)](https://react.dev/)
+[![PostgreSQL 17](https://img.shields.io/badge/Database-PostgreSQL%2017-4169E1.svg)](https://www.postgresql.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**OpenFlowErp** is an open-source .NET ERP and CRM Starter Kit designed to help developers and businesses build, customize, deploy, and extend ERP and CRM applications without reimplementing core business infrastructure from scratch.
+**OpenFlow ERP** is a self-hosted, open-source **.NET 10 Modular Monolith ERP** with a **React + TypeScript** SaaS UI, **PostgreSQL 17** schema-isolated persistence, and a **Modular Local AI Intelligence Engine** (`Lite` deterministic C# + optional `Qwen3-0.6B` local GGUF inference).
 
-> **Project Status: Early Development**
-> OpenFlowErp has completed **Milestone 2.1 (Core Application Infrastructure)**, **Milestone 3.1 (Inventory Management)**, and **Milestone 4 (Identity, Authentication, RBAC & API Security Hardening)** on .NET 10, with SQLite and PostgreSQL support, module-owned persistence, and automated unit, architecture, and integration tests.
-> See [Security & Deployment Hardening](docs/security/README.md) for production configuration requirements (JWT signing keys, CORS, HTTPS, and reverse proxies). React Dashboard, Purchasing, Sales/CRM, Docker, and Templates are planned in upcoming milestones.
-
----
-
-## Table of Contents
-
-- [Project Vision](#project-vision)
-- [Problem Being Solved](#problem-being-solved)
-- [Intended Users](#intended-users)
-- [Planned Features](#planned-features)
-- [Technology Stack](#technology-stack)
-- [Architecture Overview](#architecture-overview)
-- [Installation Vision](#installation-vision)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
+🌐 **Website & Docs:** https://skydevlab.github.io/OpenFlow-ERP/  
+💬 **Discussions:** https://github.com/SkyDevLab/OpenFlow-ERP/discussions  
+🔒 **Security Policy:** [SECURITY.md](SECURITY.md) · 🤝 **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ---
 
-## Project Vision
+## Key Capabilities
 
-OpenFlowErp aims to provide a clean, opinionated, and extensible foundation for modern business applications on the .NET platform. Rather than forcing teams into rigid SaaS platforms or overly complex distributed systems, it offers a **modular monolith** starter kit that can be run locally, self-hosted via Docker, and customized directly in C# and TypeScript.
+### Business Modules
+| Module | Schema | Key Capabilities |
+| --- | --- | --- |
+| **Identity & Access** | `identity` | Users, Roles, granular RBAC permissions, JWT + refresh token rotation, security audit logs |
+| **Organization** | `organization` | Company profile & settings, base currency lock, fiscal years/periods, concurrency-safe number sequences |
+| **Catalog** | `catalog` | Products, hierarchical categories, Units of Measure with decimal precision safeguards |
+| **Inventory** | `inventory` | Warehouses, storage locations, opening stock, receipts, issues, transfers, Moving Average Cost (MAC) valuation & ledger |
+| **Purchasing & AP** | `purchasing` | Suppliers, Purchase Orders, Goods Receipts, Purchase Bills, Supplier Payments & multi-bill allocations |
+| **Sales & AR** | `sales` | Customers, Quotations, Sales Orders, Deliveries, Sales Invoices, Customer Payments & allocations |
+| **Accounting** | `accounting` | Chart of Accounts, control accounts, balanced double-entry Journal Entries, reversals, General Ledger & Trial Balance |
+| **AI Assistant** | *(read-only)* | Module-aware natural-language ERP assistant (`Hybrid`, `Lite`, `Smart`, and `FreeChat`) with `Ctrl+/` global drawer |
 
-## Problem Being Solved
+### Modular Local AI Intelligence Engine
+- **Mode A — Lite (Deterministic C#):** Zero-dependency intent detection, synonym/misspelling matching, date/period & limit extraction (`< 100 ms`).
+- **Mode B — Smart (Local NLP):** Optional local `llama-server` / Ollama integration (tested with `Qwen3-0.6B-Q4_K_M.gguf`, thinking disabled, compact JSON `QueryPlan`, zero cloud APIs, automatic Lite fallback).
+- **FreeChat:** Conversational replies for general/non-business prompts while keeping strict read-only, allowlisted `QueryPlanValidator` + `IPermissionChecker` enforcement on all ERP data queries.
+- **Actionable Drill-Downs:** Clickable table rows (`RowLinks`) and `ActionUrl` buttons navigate directly to ERP records.
 
-Building custom ERP or CRM software typically forces teams to repeatedly solve the same foundational problems:
+---
 
-- Multi-module domain organization without tight coupling or premature microservices.
-- Role-based authentication, permissions, and auditability.
-- Consistent REST APIs with OpenAPI documentation and a modern admin dashboard.
-- Flexible database support for both local/lightweight deployments (SQLite) and production workloads (PostgreSQL).
-- Repeatable project scaffolding and self-hosted deployment.
-
-OpenFlowErp solves this by providing a well-structured starter kit and template ecosystem with clear architectural boundaries from day one.
-
-## Intended Users
-
-- **.NET Developers & Software Consultancies** building bespoke ERP/CRM solutions for clients.
-- **Small and Medium Businesses (SMBs)** seeking a self-hosted, customizable alternative to proprietary SaaS ERPs.
-- **Engineering Teams** looking for a practical reference architecture for an ASP.NET Core Modular Monolith paired with a React + TypeScript frontend.
-
-## Implemented & Planned Features
-
-### Implemented
-- **Modular Monolith Core & Persistence**: Explicit module registration (`IModule` / `IWebModule`), module-owned `ModuleDbContext`, SQLite & PostgreSQL provider-specific migrations, health checks (`/health`, `/health/live`, `/health/ready`), OpenAPI, and architecture boundary tests.
-- **Inventory Management**: Products, categories, units of measure (with decimal precision enforcement), warehouses, storage locations, opening stock, receipts, issues, adjustments, atomic transfers & reversals, idempotency keys, immutable movement ledger, and balance reconciliation. See [Inventory Docs](docs/modules/inventory/domain-design.md).
-
-### Planned
-- **ERP & CRM Starter Templates**: `dotnet new` and Visual Studio templates to scaffold new solutions quickly.
-- **Purchasing & Supplier Management**: Suppliers, purchase orders, receiving, and basic payables workflows.
-- **Sales & Customer Management (CRM)**: Customers, leads/opportunities, quotes, sales orders, and interaction history.
-- **Authentication & Authorization**: User management, role-based access control (RBAC), and module-level permissions.
-- **Modern React Administration Dashboard**: Responsive TypeScript SPA consuming the backend REST API.
-- **Local / Self-Hosted Deployment & Docker Support**: First-class Docker Compose configurations for local and on-premises hosting.
-
-## Technology Stack
-
-| Layer | Planned Technology |
-| --- | --- |
-| **Backend** | ASP.NET Core 10 / C# |
-| **Frontend** | React + TypeScript |
-| **ORM** | Entity Framework Core |
-| **Databases** | PostgreSQL (production) & SQLite (local/dev) |
-| **API** | REST + OpenAPI |
-| **Architecture** | Modular Monolith |
-| **Deployment** | Docker & Docker Compose |
-| **Testing** | xUnit |
-
-## Architecture Overview
-
-OpenFlowErp is designed as a **Modular Monolith**:
-
-- **Single Deployable Host**: All modules run within a single ASP.NET Core host process, simplifying development, debugging, transactions, and self-hosted deployment.
-- **Strict Module Boundaries**: Each business domain (e.g., Inventory, Purchasing, Sales/CRM, Identity) lives in its own module with internal domain/data layers and a minimal public contract.
-- **Decoupled Frontend**: The React + TypeScript administration dashboard communicates exclusively via documented REST + OpenAPI endpoints.
-- **Database Flexibility**: Entity Framework Core supports both SQLite for zero-friction local development and PostgreSQL for production environments.
-
-For full details, see the [Architecture Overview](docs/architecture/README.md) and [Architecture Decision Records](docs/decisions/README.md).
-
-## Installation Vision
-
-Once the core infrastructure and template packages are implemented, the intended getting-started experience will look like:
+## Quick Start (Docker Compose — Recommended)
 
 ```bash
-# Future vision (not yet available)
-dotnet new install OpenFlowErp.Templates
-dotnet new openerp -n MyCompany.Erp
-cd MyCompany.Erp
-docker compose up
+git clone https://github.com/SkyDevLab/OpenFlow-ERP.git
+cd OpenFlow-ERP
+cp .env.example .env
+# Edit .env and set strong POSTGRES_PASSWORD, IDENTITY_JWT_SIGNING_KEY,
+# BOOTSTRAP_ENABLED=true, IDENTITY_BOOTSTRAP_ADMIN_ENABLED=true, and admin credentials
+docker compose up -d --build
 ```
 
-Until Milestone 2 (Core Application Infrastructure) and Milestone 8 (Template Packaging) are completed, there are no installable packages or runnable templates.
+Open **http://localhost:8080** in your browser.
 
-## Roadmap
+> Production migrations run out-of-band via the `migrator` container (`--migrate`); `Database__AutoMigrateOnStartup` is disabled on the `api` container.
 
-Development is organized into 10 milestones:
+### Optional: Enable Local Qwen3 0.6B Smart Mode
+Download `Qwen3-0.6B-Q4_K_M.gguf` and serve it locally via `llama.cpp` (`llama-server`):
 
-1. **Repository Foundation** *(Current)*
-2. **Core Application Infrastructure**
-3. **Authentication and Permissions**
-4. **Dashboard**
-5. **ERP Modules**
-6. **CRM Modules**
-7. **Docker and Local Deployment**
-8. **Template Packaging**
-9. **NuGet Publication**
-10. **Visual Studio Integration**
+```powershell
+llama-server -m "C:\path\to\Qwen3-0.6B-Q4_K_M.gguf" --host 0.0.0.0 --port 8085 -c 2048
+```
 
-See [ROADMAP.md](ROADMAP.md) for detailed milestone breakdowns.
+`docker-compose.yml` is preconfigured to connect `api` to `http://host.docker.internal:8085/v1/chat/completions`.
 
-## Contributing
+---
 
-Contributions, architectural feedback, and issue reports are welcome! Please read:
+## Local Development
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on proposing changes and submitting pull requests.
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations.
-- [SECURITY.md](SECURITY.md) for reporting security vulnerabilities.
+```powershell
+# Backend build & tests
+dotnet format OpenFlowErp.sln --verify-no-changes
+dotnet build OpenFlowErp.sln -c Release
+dotnet test tests/OpenFlowErp.Tests.Unit/OpenFlowErp.Tests.Unit.csproj -c Release --no-build
+dotnet test tests/OpenFlowErp.Tests.Architecture/OpenFlowErp.Tests.Architecture.csproj -c Release --no-build
+
+# Frontend build & tests
+cd frontend
+npm ci
+npm run build
+npm test -- --run
+```
+
+---
+
+## Architecture, Operations & Documentation
+
+- [Complete Project Structure & Rebuild Blueprint](docs/PROJECT_ARCHITECTURE_AND_STRUCTURE.md)
+- [Architecture Overview & ADRs](docs/architecture/README.md)
+- [Docker Self-Hosted Deployment](docs/deployment/docker-self-hosted.md) & [First-Run Bootstrap](docs/deployment/first-run-bootstrap.md)
+- [AI Assistant Knowledge & Restrictions](docs/assistant/Instructions.md)
+- **PostgreSQL Backup & Restore:**
+  ```bash
+  bash eng/backup/backup-postgres.sh ./backups
+  bash eng/backup/restore-postgres.sh ./backups/<dump-file>.dump --yes
+  ```
+
+---
+
+## Community, Security & Contributing
+
+- **Questions & Ideas:** Start a thread in [GitHub Discussions](https://github.com/SkyDevLab/OpenFlow-ERP/discussions).
+- **Bugs & Features:** Open an issue using our [Issue Templates](.github/ISSUE_TEMPLATE/config.yml).
+- **Pull Requests:** Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- **Security Issues:** Do **not** open a public issue — please follow [SECURITY.md](SECURITY.md).
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE) (subject to final maintainer approval).
+MIT — see [LICENSE](LICENSE).

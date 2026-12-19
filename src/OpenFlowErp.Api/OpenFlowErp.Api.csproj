@@ -18,6 +18,7 @@
     <ProjectReference Include="..\OpenFlowErp.Modules.Purchasing\OpenFlowErp.Modules.Purchasing.csproj" />
     <ProjectReference Include="..\OpenFlowErp.Modules.Sales\OpenFlowErp.Modules.Sales.csproj" />
     <ProjectReference Include="..\OpenFlowErp.Modules.Accounting\OpenFlowErp.Modules.Accounting.csproj" />
+    <ProjectReference Include="..\OpenFlowErp.Modules.Assistant\OpenFlowErp.Modules.Assistant.csproj" />
   </ItemGroup>
 
   <ItemGroup>

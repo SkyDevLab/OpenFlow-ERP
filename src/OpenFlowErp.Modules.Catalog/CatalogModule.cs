@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OpenFlowErp.Core.AI;
 using OpenFlowErp.Core.Security;
 using OpenFlowErp.Infrastructure.Modules;
 using OpenFlowErp.Infrastructure.Persistence;
+using OpenFlowErp.Modules.Catalog.AI;
 using OpenFlowErp.Modules.Catalog.Application;
 using OpenFlowErp.Modules.Catalog.Contracts;
 using OpenFlowErp.Modules.Catalog.Endpoints;
@@ -31,6 +33,10 @@ public sealed class CatalogModule : IWebModule, IPermissionProvider
 
         services.AddScoped<CatalogService>();
         services.AddScoped<ICatalogQueryService, CatalogQueryService>();
+
+        services.AddScoped<CatalogAiIntegration>();
+        services.AddScoped<IAiModuleMetadataProvider>(sp => sp.GetRequiredService<CatalogAiIntegration>());
+        services.AddScoped<IModuleQueryHandler>(sp => sp.GetRequiredService<CatalogAiIntegration>());
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)

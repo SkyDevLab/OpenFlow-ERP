@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OpenFlowErp.Core.AI;
 using OpenFlowErp.Core.Security;
 using OpenFlowErp.Infrastructure.Modules;
 using OpenFlowErp.Infrastructure.Persistence;
+using OpenFlowErp.Modules.Organization.AI;
 using OpenFlowErp.Modules.Organization.Application;
 using OpenFlowErp.Modules.Organization.Contracts;
 using OpenFlowErp.Modules.Organization.Endpoints;
@@ -34,6 +36,10 @@ public sealed class OrganizationModule : IWebModule, IPermissionProvider
         services.AddScoped<NumberSequenceService>();
         services.AddScoped<INumberSequenceService>(sp => sp.GetRequiredService<NumberSequenceService>());
         services.AddScoped<IOrganizationQueryService, OrganizationQueryService>();
+
+        services.AddScoped<OrganizationAiIntegration>();
+        services.AddScoped<IAiModuleMetadataProvider>(sp => sp.GetRequiredService<OrganizationAiIntegration>());
+        services.AddScoped<IModuleQueryHandler>(sp => sp.GetRequiredService<OrganizationAiIntegration>());
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenFlow ERP — Open-Source .NET 10 Modular Monolith ERP & Local AI</title>
+  <meta name="description" content="Self-hosted, open-source .NET 10 Modular Monolith ERP with React + TypeScript, PostgreSQL 17, and a Modular Local AI Intelligence Engine." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#of_grad)" />
+            <path d="M18 8L27 13L18 18L9 13L18 8Z" fill="#fff" fill-opacity="0.95" />
+            <path d="M9 18L18 23L27 18" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+            <path d="M9 23L18 28L27 23" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65" />
+            <defs>
+              <linearGradient id="of_grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED" />
+                <stop offset="1" stop-color="#4F46E5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">OpenFlow ERP</div>
+          <div class="brand-sub">Open Source ERP Platform</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#modules">Modules</a>
+        <a href="#ai-engine">Local AI</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#community">Community</a>
+        <a href="https://github.com/SkyDevLab/OpenFlow-ERP" class="btn btn-primary" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="pill">Open Source · .NET 10 · React + TypeScript · PostgreSQL 17</div>
+        <h1>Modern Modular Monolith ERP<br />with Built-in Local AI</h1>
+        <p class="hero-lead">
+          Self-hosted, schema-isolated ERP covering Identity, Organization, Catalog, Inventory, Purchasing, Sales, and Double-Entry Accounting — paired with an extensible Local AI Engine that runs offline in deterministic Lite Mode or with local Qwen3 0.6B GGUF.
+        </p>
+        <div class="hero-actions">
+          <a href="#quickstart" class="btn btn-primary btn-lg">Get Started with Docker</a>
+          <a href="https://github.com/SkyDevLab/OpenFlow-ERP/discussions" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Join Discussions</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>8</strong><span>Isolated Modules</span></div>
+          <div class="stat"><strong>7</strong><span>PostgreSQL Schemas</span></div>
+          <div class="stat"><strong>0</strong><span>Cloud AI Keys Needed</span></div>
+          <div class="stat"><strong>MIT</strong><span>Open-Source License</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Complete Business Modules</h2>
+          <p>Strict modular boundaries enforced by automated architecture tests — no cross-module DbContext coupling.</p>
+        </div>
+        <div class="grid-cards">
+          <article class="card">
+            <div class="card-badge purple">Identity &amp; RBAC</div>
+            <h3>Users, Roles &amp; Permissions</h3>
+            <p>JWT access tokens, refresh token rotation, granular module permissions, and security audit logs.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge teal">Organization</div>
+            <h3>Fiscal Calendar &amp; Sequences</h3>
+            <p>Company profile, immutable base currency, fiscal year/period soft &amp; hard close, and concurrency-safe numbering.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge indigo">Catalog</div>
+            <h3>Products, Categories &amp; UoM</h3>
+            <p>Hierarchical categories, decimal-precision units of measure with safeguards, and SKU uniqueness.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge sky">Inventory</div>
+            <h3>Stock &amp; Moving Average Cost</h3>
+            <p>Multi-warehouse locations, receipts, issues, transfers, immutable ledger, valuation history, and reconciliation.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge amber">Purchasing &amp; AP</div>
+            <h3>Purchase-to-Pay</h3>
+            <p>Suppliers, Purchase Orders, Goods Receipts, Purchase Bills, and multi-bill Supplier Payments.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge pink">Sales &amp; AR</div>
+            <h3>Order-to-Cash</h3>
+            <p>Customers, Quotations, Sales Orders, Deliveries, Sales Invoices, and Customer Payment allocations.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge blue">Accounting</div>
+            <h3>Double-Entry General Ledger</h3>
+            <p>Chart of Accounts, control accounts, balanced Journal Entries, reversals, General Ledger, and Trial Balance.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge violet">AI Intelligence</div>
+            <h3>Global Assistant Drawer</h3>
+            <p>Press <code>Ctrl+/</code> anywhere to query live ERP data with clickable drill-down links to records.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-engine" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Modular Local AI Intelligence Engine</h2>
+          <p>Read-only, permission-checked, and zero-SQL-generation by design.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Mode A — Lite (Deterministic C#)</h3>
+            <p>Zero LLM required. Keyword, synonym, misspelling tolerance, date-range extraction, and sub-100ms responses.</p>
+          </div>
+          <div class="card">
+            <h3>Mode B — Smart (Qwen3 0.6B GGUF)</h3>
+            <p>Optional local <code>llama-server</code> or Ollama endpoint. Outputs compact JSON <code>QueryPlan</code>s with automatic Lite fallback.</p>
+          </div>
+          <div class="card">
+            <h3>Safe Execution Pipeline</h3>
+            <p><code>QueryPlanValidator</code> allowlists fields, rejects SQL tokens, clamps rows, and enforces <code>IPermissionChecker</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Quick Start</h2>
+          <p>Run the full production stack with PostgreSQL 17, out-of-band migrations, and Nginx in minutes.</p>
+        </div>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="docker">Docker Compose</button>
+          <button type="button" class="tab-btn" data-tab="ai">Qwen3 0.6B Local AI</button>
+          <button type="button" class="tab-btn" data-tab="dev">Local Dev &amp; Tests</button>
+        </div>
+        <pre class="code-block" id="tab-docker"><code>git clone https://github.com/SkyDevLab/OpenFlow-ERP.git
+cd OpenFlow-ERP
+cp .env.example .env
+# Set POSTGRES_PASSWORD, IDENTITY_JWT_SIGNING_KEY, and bootstrap admin credentials in .env
+docker compose up -d --build
+# Open http://localhost:8080</code></pre>
+        <pre class="code-block hidden" id="tab-ai"><code># Serve Qwen3-0.6B-Q4_K_M.gguf locally via llama.cpp (llama-server):
+llama-server -m "C:\path\to\Qwen3-0.6B-Q4_K_M.gguf" --host 0.0.0.0 --port 8085 -c 2048
+
+# docker-compose.yml routes API Smart &amp; FreeChat requests to:
+# http://host.docker.internal:8085/v1/chat/completions</code></pre>
+        <pre class="code-block hidden" id="tab-dev"><code>dotnet format OpenFlowErp.sln --verify-no-changes
+dotnet build OpenFlowErp.sln -c Release
+dotnet test tests/OpenFlowErp.Tests.Unit/OpenFlowErp.Tests.Unit.csproj -c Release --no-build
+dotnet test tests/OpenFlowErp.Tests.Architecture/OpenFlowErp.Tests.Architecture.csproj -c Release --no-build
+
+cd frontend &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm test -- --run</code></pre>
+      </div>
+    </section>
+
+    <section id="community" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Open Source, Security &amp; Community</h2>
+          <p>Built transparently with CI-enforced PostgreSQL 17 migrations, backups, and security policies.</p>
+        </div>
+        <div class="grid-3">
+          <a class="card link-card" href="https://github.com/SkyDevLab/OpenFlow-ERP/discussions" target="_blank" rel="noopener">
+            <h3>Discussions &amp; Q&amp;A</h3>
+            <p>Ask questions, propose new modules, and share self-hosting setups.</p>
+          </a>
+          <a class="card link-card" href="https://github.com/SkyDevLab/OpenFlow-ERP/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+            <h3>Contributing Guide</h3>
+            <p>Follow modular boundaries, ADR conventions, and PR checklists.</p>
+          </a>
+          <a class="card link-card" href="https://github.com/SkyDevLab/OpenFlow-ERP/blob/main/SECURITY.md" target="_blank" rel="noopener">
+            <h3>Security Policy</h3>
+            <p>Private vulnerability reporting and responsible disclosure expectations.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>OpenFlow ERP · MIT License</span>
+      <span>
+        <a href="https://github.com/SkyDevLab/OpenFlow-ERP" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/SkyDevLab/OpenFlow-ERP/issues" target="_blank" rel="noopener">Issues</a> ·
+        <a href="https://github.com/SkyDevLab/OpenFlow-ERP/discussions" target="_blank" rel="noopener">Discussions</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.code-block').forEach((c) => c.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
