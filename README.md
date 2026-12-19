@@ -1,23 +1,58 @@
+<div align="center">
+
 # OpenFlow ERP
 
+**Self-Hosted .NET 10 Modular Monolith ERP · React + TypeScript SaaS UI · PostgreSQL 17 · Local AI Engine**
+
 [![CI](https://github.com/SkyDevLab/OpenFlow-ERP/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyDevLab/OpenFlow-ERP/actions/workflows/ci.yml)
-[![Docs & Website](https://github.com/SkyDevLab/OpenFlow-ERP/actions/workflows/pages.yml/badge.svg)](https://skydevlab.github.io/OpenFlow-ERP/)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4.svg)](https://dotnet.microsoft.com/)
-[![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-61DAFB.svg)](https://react.dev/)
-[![PostgreSQL 17](https://img.shields.io/badge/Database-PostgreSQL%2017-4169E1.svg)](https://www.postgresql.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Website & Docs](https://github.com/SkyDevLab/OpenFlow-ERP/actions/workflows/pages.yml/badge.svg)](https://skydevlab.github.io/OpenFlow-ERP/)
+[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![React + TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6?logo=react&logoColor=white)](https://react.dev/)
+[![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
 
-**OpenFlow ERP** is a self-hosted, open-source **.NET 10 Modular Monolith ERP** with a **React + TypeScript** SaaS UI, **PostgreSQL 17** schema-isolated persistence, and a **Modular Local AI Intelligence Engine** (`Lite` deterministic C# + optional `Qwen3-0.6B` local GGUF inference).
+[**Live Website**](https://skydevlab.github.io/OpenFlow-ERP/) · [**Discussions**](https://github.com/SkyDevLab/OpenFlow-ERP/discussions) · [**Architecture Blueprint**](docs/PROJECT_ARCHITECTURE_AND_STRUCTURE.md) · [**Security Policy**](SECURITY.md) · [**Contributing**](CONTRIBUTING.md)
 
-🌐 **Website & Docs:** https://skydevlab.github.io/OpenFlow-ERP/  
-💬 **Discussions:** https://github.com/SkyDevLab/OpenFlow-ERP/discussions  
-🔒 **Security Policy:** [SECURITY.md](SECURITY.md) · 🤝 **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+<br />
+
+<img src="docs/assets/dashboard-overview.jpg" alt="OpenFlow ERP Executive Dashboard" width="100%" />
+
+</div>
 
 ---
 
-## Key Capabilities
+## Why OpenFlow ERP?
 
-### Business Modules
+OpenFlow ERP is built for teams that want **full ownership of their business data** without sacrificing modern SaaS ergonomics or paying per-seat cloud AI fees:
+
+- **Strict Modular Monolith:** 8 isolated business & intelligence modules communicating through explicit contracts and a shared `IModuleTransactionCoordinator` — verified by automated architecture tests.
+- **PostgreSQL 17 Schema Isolation:** Separate schemas (`identity`, `organization`, `catalog`, `inventory`, `purchasing`, `sales`, `accounting`), out-of-band migrations, and Moving Average Cost (MAC) inventory valuation.
+- **Double-Entry Financial Integrity:** Balanced journals, immutable posted ledgers, fiscal period locks, idempotent payments, and real-time General Ledger & Trial Balance.
+- **Built-in Local AI (`Ctrl+/`):** Runs offline in deterministic **Lite Mode** (`< 100 ms`), optionally pairs with local **Qwen3 0.6B GGUF** (**Smart Mode**) + **FreeChat**, and never generates raw SQL or sends data to paid cloud APIs.
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4 align="center">Global AI Assistant Drawer (<code>Ctrl+/</code>)</h4>
+      <img src="docs/assets/ai-assistant-drawer.jpg" alt="OpenFlow AI Assistant Drawer" width="100%" />
+      <p align="center"><sub>Slide-over assistant on every ERP screen with <b>Hybrid</b>, <b>Lite</b>, and <b>Smart</b> modes, FreeChat greetings, and automatic Lite fallback.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4 align="center">Full-Page AI Analytics &amp; Clickable Drill-Downs</h4>
+      <img src="docs/assets/ai-assistant-fullpage.jpg" alt="OpenFlow Full Page AI Assistant" width="100%" />
+      <p align="center"><sub>Structured metrics, tables, and clickable SKU/document links powered by live PostgreSQL queries.</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Business Modules
+
 | Module | Schema | Key Capabilities |
 | --- | --- | --- |
 | **Identity & Access** | `identity` | Users, Roles, granular RBAC permissions, JWT + refresh token rotation, security audit logs |
@@ -27,13 +62,26 @@
 | **Purchasing & AP** | `purchasing` | Suppliers, Purchase Orders, Goods Receipts, Purchase Bills, Supplier Payments & multi-bill allocations |
 | **Sales & AR** | `sales` | Customers, Quotations, Sales Orders, Deliveries, Sales Invoices, Customer Payments & allocations |
 | **Accounting** | `accounting` | Chart of Accounts, control accounts, balanced double-entry Journal Entries, reversals, General Ledger & Trial Balance |
-| **AI Assistant** | *(read-only)* | Module-aware natural-language ERP assistant (`Hybrid`, `Lite`, `Smart`, and `FreeChat`) with `Ctrl+/` global drawer |
+| **AI Assistant** | *(read-only)* | Module-aware natural-language ERP assistant (`Hybrid`, `Lite`, `Smart`, `FreeChat`) with `Ctrl+/` global drawer |
 
-### Modular Local AI Intelligence Engine
-- **Mode A — Lite (Deterministic C#):** Zero-dependency intent detection, synonym/misspelling matching, date/period & limit extraction (`< 100 ms`).
-- **Mode B — Smart (Local NLP):** Optional local `llama-server` / Ollama integration (tested with `Qwen3-0.6B-Q4_K_M.gguf`, thinking disabled, compact JSON `QueryPlan`, zero cloud APIs, automatic Lite fallback).
-- **FreeChat:** Conversational replies for general/non-business prompts while keeping strict read-only, allowlisted `QueryPlanValidator` + `IPermissionChecker` enforcement on all ERP data queries.
-- **Actionable Drill-Downs:** Clickable table rows (`RowLinks`) and `ActionUrl` buttons navigate directly to ERP records.
+---
+
+## Modular Local AI Intelligence Engine
+
+```text
+User Question ─▶ Normalization ─▶ Module Context ─▶ Lite Provider (<100ms)
+                                                        │
+                     ┌──── High Confidence ─────────────┤
+                     ▼                                  ▼ Low Confidence
+                 QueryPlan ◀──── Local Qwen3 0.6B (Smart Mode / FreeChat)
+                     │
+                     ▼
+         QueryPlanValidator (Allowlist + Anti-SQL) ─▶ IPermissionChecker ─▶ Module Handler ─▶ React UI
+```
+
+- **Mode A — Lite (Deterministic C#):** Zero LLM or GPU needed. Keyword, synonym, misspelling tolerance, date/period & limit extraction.
+- **Mode B — Smart (Local NLP):** Optional local `llama-server` / Ollama endpoint (tested with `Qwen3-0.6B-Q4_K_M.gguf`, thinking disabled, compact JSON `QueryPlan`, automatic Lite fallback).
+- **FreeChat:** Friendly conversational replies for general/non-business prompts while keeping strict allowlisted validation and RBAC checks on all ERP queries.
 
 ---
 
@@ -53,6 +101,7 @@ Open **http://localhost:8080** in your browser.
 > Production migrations run out-of-band via the `migrator` container (`--migrate`); `Database__AutoMigrateOnStartup` is disabled on the `api` container.
 
 ### Optional: Enable Local Qwen3 0.6B Smart Mode
+
 Download `Qwen3-0.6B-Q4_K_M.gguf` and serve it locally via `llama.cpp` (`llama-server`):
 
 ```powershell
@@ -63,10 +112,10 @@ llama-server -m "C:\path\to\Qwen3-0.6B-Q4_K_M.gguf" --host 0.0.0.0 --port 8085 -
 
 ---
 
-## Local Development
+## Local Development & Verification
 
 ```powershell
-# Backend build & tests
+# Backend format, build & tests
 dotnet format OpenFlowErp.sln --verify-no-changes
 dotnet build OpenFlowErp.sln -c Release
 dotnet test tests/OpenFlowErp.Tests.Unit/OpenFlowErp.Tests.Unit.csproj -c Release --no-build
@@ -81,7 +130,7 @@ npm test -- --run
 
 ---
 
-## Architecture, Operations & Documentation
+## Operations, Architecture & Documentation
 
 - [Complete Project Structure & Rebuild Blueprint](docs/PROJECT_ARCHITECTURE_AND_STRUCTURE.md)
 - [Architecture Overview & ADRs](docs/architecture/README.md)
@@ -97,10 +146,10 @@ npm test -- --run
 
 ## Community, Security & Contributing
 
-- **Questions & Ideas:** Start a thread in [GitHub Discussions](https://github.com/SkyDevLab/OpenFlow-ERP/discussions).
-- **Bugs & Features:** Open an issue using our [Issue Templates](.github/ISSUE_TEMPLATE/config.yml).
+- **Questions & Ideas:** Join [GitHub Discussions](https://github.com/SkyDevLab/OpenFlow-ERP/discussions).
+- **Bugs & Feature Requests:** Use our [Issue Templates](.github/ISSUE_TEMPLATE/config.yml).
 - **Pull Requests:** Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-- **Security Issues:** Do **not** open a public issue — please follow [SECURITY.md](SECURITY.md).
+- **Security Vulnerabilities:** Do **not** open a public issue — please follow [SECURITY.md](SECURITY.md).
 
 ## License
 

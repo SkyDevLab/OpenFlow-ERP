@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpenFlow ERP — Open-Source .NET 10 Modular Monolith ERP & Local AI</title>
-  <meta name="description" content="Self-hosted, open-source .NET 10 Modular Monolith ERP with React + TypeScript, PostgreSQL 17, and a Modular Local AI Intelligence Engine." />
+  <meta name="description" content="Self-hosted, open-source .NET 10 Modular Monolith ERP with React + TypeScript SaaS UI, PostgreSQL 17, and a Modular Local AI Intelligence Engine." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
     <div class="container nav-inner">
       <a href="#" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
             <rect width="36" height="36" rx="10" fill="url(#of_grad)" />
             <path d="M18 8L27 13L18 18L9 13L18 8Z" fill="#fff" fill-opacity="0.95" />
             <path d="M9 18L18 23L27 18" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
@@ -32,6 +32,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#screenshots">Showcase</a>
         <a href="#modules">Modules</a>
         <a href="#ai-engine">Local AI</a>
         <a href="#quickstart">Quick Start</a>
@@ -44,20 +45,78 @@
   <main>
     <section class="hero">
       <div class="container hero-inner">
-        <div class="pill">Open Source · .NET 10 · React + TypeScript · PostgreSQL 17</div>
+        <div class="pill">Open Source · .NET 10 · React + TypeScript · PostgreSQL 17 · Local AI</div>
         <h1>Modern Modular Monolith ERP<br />with Built-in Local AI</h1>
         <p class="hero-lead">
           Self-hosted, schema-isolated ERP covering Identity, Organization, Catalog, Inventory, Purchasing, Sales, and Double-Entry Accounting — paired with an extensible Local AI Engine that runs offline in deterministic Lite Mode or with local Qwen3 0.6B GGUF.
         </p>
         <div class="hero-actions">
           <a href="#quickstart" class="btn btn-primary btn-lg">Get Started with Docker</a>
-          <a href="https://github.com/SkyDevLab/OpenFlow-ERP/discussions" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Join Discussions</a>
+          <a href="#screenshots" class="btn btn-ghost btn-lg">Explore Live UI</a>
+          <a href="https://github.com/SkyDevLab/OpenFlow-ERP/discussions" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Discussions</a>
         </div>
+
+        <div class="hero-showcase">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="browser-url">http://localhost:8080 — OpenFlow ERP Dashboard</span>
+            </div>
+            <img src="assets/dashboard-overview.jpg" alt="OpenFlow ERP Executive SaaS Dashboard" class="zoomable" />
+          </div>
+        </div>
+
         <div class="hero-stats">
           <div class="stat"><strong>8</strong><span>Isolated Modules</span></div>
           <div class="stat"><strong>7</strong><span>PostgreSQL Schemas</span></div>
           <div class="stat"><strong>0</strong><span>Cloud AI Keys Needed</span></div>
           <div class="stat"><strong>MIT</strong><span>Open-Source License</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Designed for Clarity, Built for Real Operations</h2>
+          <p>Click any screenshot to inspect it full-size — every screen connects to real PostgreSQL 17 APIs.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img src="assets/dashboard-overview.jpg" alt="OpenFlow ERP Dashboard" class="zoomable" />
+            </div>
+            <div class="showcase-body">
+              <span class="card-badge indigo">SaaS Dashboard</span>
+              <h3>KPIs, Trends &amp; Inventory Valuation</h3>
+              <p>Real-time sales, purchases, AR/AP balances, Moving Average Cost valuation by category, and one-click Quick Actions.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img src="assets/ai-assistant-drawer.jpg" alt="Global AI Assistant Drawer" class="zoomable" />
+            </div>
+            <div class="showcase-body">
+              <span class="card-badge violet">Global Drawer (Ctrl+/)</span>
+              <h3>Hybrid, Lite, Smart &amp; FreeChat</h3>
+              <p>Open the AI Assistant from any screen. Handles casual FreeChat, falls back cleanly to Lite Mode, and formats live ERP metrics.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img src="assets/ai-assistant-fullpage.jpg" alt="Full-Page AI Assistant" class="zoomable" />
+            </div>
+            <div class="showcase-body">
+              <span class="card-badge teal">Actionable Drill-Downs</span>
+              <h3>Structured Tables &amp; Record Links</h3>
+              <p>Ask about expenses, cash balances, or top-selling products and click directly into SKUs, invoices, or accounts.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -121,14 +180,17 @@
         </div>
         <div class="grid-3">
           <div class="card">
-            <h3>Mode A — Lite (Deterministic C#)</h3>
+            <div class="card-badge indigo">Mode A</div>
+            <h3>Lite (Deterministic C#)</h3>
             <p>Zero LLM required. Keyword, synonym, misspelling tolerance, date-range extraction, and sub-100ms responses.</p>
           </div>
           <div class="card">
-            <h3>Mode B — Smart (Qwen3 0.6B GGUF)</h3>
-            <p>Optional local <code>llama-server</code> or Ollama endpoint. Outputs compact JSON <code>QueryPlan</code>s with automatic Lite fallback.</p>
+            <div class="card-badge violet">Mode B</div>
+            <h3>Smart (Qwen3 0.6B GGUF)</h3>
+            <p>Optional local <code>llama-server</code> or Ollama endpoint. Outputs compact JSON <code>QueryPlan</code>s with FreeChat and Lite fallback.</p>
           </div>
           <div class="card">
+            <div class="card-badge teal">Security</div>
             <h3>Safe Execution Pipeline</h3>
             <p><code>QueryPlanValidator</code> allowlists fields, rejects SQL tokens, clamps rows, and enforces <code>IPermissionChecker</code>.</p>
           </div>
@@ -142,10 +204,13 @@
           <h2>Quick Start</h2>
           <p>Run the full production stack with PostgreSQL 17, out-of-band migrations, and Nginx in minutes.</p>
         </div>
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="docker">Docker Compose</button>
-          <button type="button" class="tab-btn" data-tab="ai">Qwen3 0.6B Local AI</button>
-          <button type="button" class="tab-btn" data-tab="dev">Local Dev &amp; Tests</button>
+        <div class="tabs-bar">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="docker">Docker Compose</button>
+            <button type="button" class="tab-btn" data-tab="ai">Qwen3 0.6B Local AI</button>
+            <button type="button" class="tab-btn" data-tab="dev">Local Dev &amp; Tests</button>
+          </div>
+          <button type="button" class="copy-btn" id="copy-code-btn">Copy</button>
         </div>
         <pre class="code-block" id="tab-docker"><code>git clone https://github.com/SkyDevLab/OpenFlow-ERP.git
 cd OpenFlow-ERP
@@ -202,6 +267,11 @@ cd frontend &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm test -- --
     </div>
   </footer>
 
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <img src="" alt="" id="lightbox-img" />
+  </div>
+
   <script>
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -210,6 +280,42 @@ cd frontend &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm test -- --
         btn.classList.add('active');
         document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
       });
+    });
+
+    const copyBtn = document.getElementById('copy-code-btn');
+    copyBtn.addEventListener('click', async () => {
+      const activeBlock = document.querySelector('.code-block:not(.hidden) code');
+      if (!activeBlock) return;
+      try {
+        await navigator.clipboard.writeText(activeBlock.innerText);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+      } catch {
+        copyBtn.textContent = 'Select & Copy';
+      }
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeLightbox = () => {
+      lightbox.classList.add('hidden');
+      lightboxImg.src = '';
+    };
+
+    document.querySelectorAll('.zoomable').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
     });
   </script>
 </body>
