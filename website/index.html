@@ -5,7 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="psOM6Z4D_l5Dh8b2KTYQJF3f2Iv1RZfegENEF73rxHY" />
   <title>OpenFlow ERP — Open-Source .NET 10 Modular Monolith ERP & Local AI</title>
-  <meta name="description" content="Self-hosted, open-source .NET 10 Modular Monolith ERP with React + TypeScript SaaS UI, PostgreSQL 17, and a Modular Local AI Intelligence Engine." />
+  <meta name="description" content="Self-hosted, open-source .NET 10 Modular Monolith ERP with React + TypeScript SaaS UI, PostgreSQL 17, and a Modular Local AI Intelligence Engine (Lite + Qwen3 0.6B)." />
+  <meta name="keywords" content="open source ERP, .NET 10 ERP, modular monolith ERP, PostgreSQL 17 ERP, React TypeScript ERP, local AI ERP, Qwen3 0.6B, double-entry accounting, inventory management, self-hosted ERP" />
+  <meta name="author" content="SkyDevLab" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#6347f5" />
+  <link rel="canonical" href="https://skydevlab.github.io/OpenFlow-ERP/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="llms.txt" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenFlow ERP" />
+  <meta property="og:title" content="OpenFlow ERP — Open-Source .NET 10 Modular Monolith ERP & Local AI" />
+  <meta property="og:description" content="Self-hosted, schema-isolated .NET 10 ERP with Identity, Organization, Catalog, Inventory, Purchasing, Sales, Accounting, and an offline-capable Local AI Engine." />
+  <meta property="og:url" content="https://skydevlab.github.io/OpenFlow-ERP/" />
+  <meta property="og:image" content="https://skydevlab.github.io/OpenFlow-ERP/assets/dashboard-overview.jpg" />
+  <meta property="og:image:alt" content="OpenFlow ERP Executive SaaS Dashboard" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OpenFlow ERP — Open-Source .NET 10 Modular Monolith ERP & Local AI" />
+  <meta name="twitter:description" content="Self-hosted .NET 10 Modular Monolith ERP with React + TypeScript, PostgreSQL 17, and built-in Local AI (Lite + Qwen3 0.6B)." />
+  <meta name="twitter:image" content="https://skydevlab.github.io/OpenFlow-ERP/assets/dashboard-overview.jpg" />
+
+  <!-- Structured Data (SEO + AIEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OpenFlow ERP",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Linux, Windows, macOS, Docker",
+        "softwareVersion": "1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://skydevlab.github.io/OpenFlow-ERP/",
+        "downloadUrl": "https://github.com/SkyDevLab/OpenFlow-ERP",
+        "codeRepository": "https://github.com/SkyDevLab/OpenFlow-ERP",
+        "screenshot": "https://skydevlab.github.io/OpenFlow-ERP/assets/dashboard-overview.jpg",
+        "description": "Self-hosted, open-source .NET 10 Modular Monolith ERP with React + TypeScript SaaS UI, PostgreSQL 17 schema isolation, double-entry accounting, Moving Average Cost inventory, and a built-in Local AI Intelligence Engine.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Identity & RBAC with JWT and refresh token rotation",
+          "Organization profile, fiscal calendar, and concurrency-safe number sequences",
+          "Catalog products, hierarchical categories, and UoM decimal precision safeguards",
+          "Multi-warehouse Inventory with Moving Average Cost (MAC) valuation",
+          "Purchasing & Accounts Payable (POs, Goods Receipts, Bills, Payments)",
+          "Sales & Accounts Receivable (Quotations, Orders, Deliveries, Invoices, Receipts)",
+          "Double-Entry Accounting, Journal Entries, General Ledger, and Trial Balance",
+          "Modular Local AI Engine (Lite deterministic C# + Qwen3 0.6B GGUF + FreeChat)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does OpenFlow ERP require paid cloud AI API keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. OpenFlow ERP's Lite Mode runs 100% locally in deterministic C# with zero LLM or cloud APIs, and Smart Mode optionally connects to a local Qwen3 0.6B GGUF model via llama-server or Ollama."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the AI Assistant execute arbitrary SQL or bypass permissions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The AI Engine outputs structured QueryPlans that are validated against an allowlist by QueryPlanValidator, checked against IPermissionChecker, and executed read-only by module handlers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is OpenFlow ERP deployed in production?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpenFlow ERP ships with Docker Compose for PostgreSQL 17, an out-of-band migrator container, the ASP.NET Core 10 API, and an Nginx-served React frontend."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -37,6 +126,7 @@
         <a href="#modules">Modules</a>
         <a href="#ai-engine">Local AI</a>
         <a href="#quickstart">Quick Start</a>
+        <a href="#faq">FAQ</a>
         <a href="#community">Community</a>
         <a href="https://github.com/SkyDevLab/OpenFlow-ERP" class="btn btn-primary" target="_blank" rel="noopener">GitHub Repo</a>
       </nav>
@@ -252,6 +342,29 @@ cd frontend &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm test -- --
             <h3>Security Policy</h3>
             <p>Private vulnerability reporting and responsible disclosure expectations.</p>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Key architecture, AI privacy, and self-hosting answers.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does OpenFlow ERP require paid cloud AI API keys?</summary>
+            <p>No. Lite Mode runs 100% locally in deterministic C# with zero LLM or cloud dependencies, and Smart Mode optionally connects to a local <code>Qwen3-0.6B-Q4_K_M.gguf</code> model via <code>llama-server</code> or Ollama.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can the AI Assistant execute arbitrary SQL or bypass permissions?</summary>
+            <p>No. Both Lite and Smart modes output structured <code>QueryPlan</code> objects validated against strict allowlists by <code>QueryPlanValidator</code>, authorized via <code>IPermissionChecker</code>, and executed read-only by module handlers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is OpenFlow ERP deployed in production?</summary>
+            <p>OpenFlow ERP ships with Docker Compose for PostgreSQL 17, an out-of-band <code>migrator</code> container, the ASP.NET Core 10 API, and an Nginx-served React frontend, plus PostgreSQL backup/restore scripts.</p>
+          </details>
         </div>
       </div>
     </section>

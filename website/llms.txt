@@ -1,0 +1,50 @@
+# OpenFlow ERP
+
+> Self-hosted, open-source .NET 10 Modular Monolith ERP with a React + TypeScript SaaS UI, PostgreSQL 17 schema-isolated persistence, and a built-in Modular Local AI Intelligence Engine (`Lite` deterministic C# + optional `Qwen3-0.6B` local GGUF + `FreeChat`).
+
+- Website: https://skydevlab.github.io/OpenFlow-ERP/
+- Repository: https://github.com/SkyDevLab/OpenFlow-ERP
+- Discussions: https://github.com/SkyDevLab/OpenFlow-ERP/discussions
+- License: MIT
+
+## Core Architecture
+
+- **Backend:** ASP.NET Core 10 (.NET 10) Modular Monolith, EF Core 10, Npgsql, shared `IModuleTransactionCoordinator`, transactional outbox, and idempotency support.
+- **Database:** PostgreSQL 17 with strict schema isolation (`identity`, `organization`, `catalog`, `inventory`, `purchasing`, `sales`, `accounting`) and out-of-band migrations (`migrator` container).
+- **Frontend:** React + TypeScript SaaS UI with Vite, global command palette (`Ctrl+K`), and global AI Assistant slide-over drawer (`Ctrl+/`).
+
+## Business Modules
+
+1. **Identity & Access (`identity`):** Users, roles, granular RBAC permissions, JWT + refresh token rotation, security audit logs.
+2. **Organization (`organization`):** Company profile, immutable base currency, fiscal years/periods with soft/hard close, concurrency-safe document number sequences.
+3. **Catalog (`catalog`):** Products, hierarchical categories, Units of Measure with decimal precision safeguards.
+4. **Inventory (`inventory`):** Warehouses, storage locations, opening stock, receipts, issues, transfers, Moving Average Cost (MAC) valuation, immutable stock ledger, and reconciliation.
+5. **Purchasing & AP (`purchasing`):** Suppliers, Purchase Orders, Goods Receipts, Purchase Bills, Supplier Payments & multi-bill allocations.
+6. **Sales & AR (`sales`):** Customers, Quotations, Sales Orders, Deliveries, Sales Invoices, Customer Payments & allocations.
+7. **Accounting (`accounting`):** Chart of Accounts, control accounts, balanced double-entry Journal Entries, reversals, General Ledger, and Trial Balance.
+8. **AI Assistant (`read-only`):** Module-aware natural-language ERP assistant (`Hybrid`, `Lite`, `Smart`, and `FreeChat` modes) with clickable SKU/document drill-downs.
+
+## Local AI Engine (Zero Cloud Dependency)
+
+- **Lite Mode (Deterministic C#):** Keyword, synonym, misspelling tolerance, date/period and limit extraction in under 100 ms without any LLM or GPU.
+- **Smart Mode (Local NLP):** Optional local `llama-server` / Ollama endpoint tested with `Qwen3-0.6B-Q4_K_M.gguf` (thinking disabled, compact JSON `QueryPlan`, automatic Lite fallback).
+- **FreeChat:** Conversational replies for general prompts while enforcing `QueryPlanValidator` (allowlisted modules/intents/fields, anti-SQL checks) and `IPermissionChecker` on all ERP data queries.
+
+## Quick Start (Docker Compose)
+
+```bash
+git clone https://github.com/SkyDevLab/OpenFlow-ERP.git
+cd OpenFlow-ERP
+cp .env.example .env
+docker compose up -d --build
+# Access at http://localhost:8080
+```
+
+## Documentation Links
+
+- [README](https://github.com/SkyDevLab/OpenFlow-ERP/blob/main/README.md)
+- [Project Architecture & Rebuild Blueprint](https://github.com/SkyDevLab/OpenFlow-ERP/blob/main/docs/PROJECT_ARCHITECTURE_AND_STRUCTURE.md)
+- [Docker Self-Hosted Deployment](https://github.com/SkyDevLab/OpenFlow-ERP/blob/main/docs/deployment/docker-self-hosted.md)
+- [AI Assistant Knowledge & Restrictions](https://github.com/SkyDevLab/OpenFlow-ERP/blob/main/docs/assistant/Instructions.md)
+- [Contributing Guide](https://github.com/SkyDevLab/OpenFlow-ERP/blob/main/CONTRIBUTING.md)
+- [Security Policy](https://github.com/SkyDevLab/OpenFlow-ERP/blob/main/SECURITY.md)

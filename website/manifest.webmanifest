@@ -1,0 +1,16 @@
+{
+  "name": "OpenFlow ERP",
+  "short_name": "OpenFlow ERP",
+  "description": "Self-hosted, open-source .NET 10 Modular Monolith ERP with React + TypeScript, PostgreSQL 17, and a Local AI Intelligence Engine.",
+  "start_url": "/OpenFlow-ERP/",
+  "display": "standalone",
+  "background_color": "#110f24",
+  "theme_color": "#6347f5",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
